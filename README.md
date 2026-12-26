@@ -1,0 +1,3 @@
+# Dai Community in Malaysia — public website
+This is **only the public information and official assistance-link directory**. No membership list, card register, leader names, confidential cases, credentials, admin system, database, analytics, submission form or private runtime files are included. Office software is kept separately in a PRIVATE repository. No personal data should be committed here.
+Official assistance links checked 2026-12-26; no affiliated service or eligibility claim. Website uses the organization-provided logo. Public site content can be edited by an authorized repository maintainer; use reviewed public-safe information only.
