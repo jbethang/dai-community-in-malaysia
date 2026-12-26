@@ -51,7 +51,7 @@ function renderActivities(){const parent=document.getElementById('activityFeed')
 }
 function chooseLanguage(lang){language=lang;document.documentElement.lang=lang;document.getElementById('langMy').setAttribute('aria-pressed',String(lang==='my'));document.getElementById('langEn').setAttribute('aria-pressed',String(lang==='en'));
  try{localStorage.setItem('dcm-public-language',lang)}catch{}for(const t of textNodes)t.node.nodeValue=t.original.replace(t.value,t.pair[lang==='en'?1:0]);
- search.placeholder=translate('UNHCR၊ ဥပဒေ၊ ကျန်းမာရေး၊ ပညာရေး…','UNHCR, legal, health, education…');filterResources();renderActivities();
+ document.querySelector('.hero h1').textContent=translate('အတူတကွ ခွန်အားဖြစ်စေမယ့် လူမှုအသိုင်းအဝိုင်း','Building strength together as a community');search.placeholder=translate('UNHCR၊ ဥပဒေ၊ ကျန်းမာရေး၊ ပညာရေး…','UNHCR, legal, health, education…');filterResources();renderActivities();
 }
 document.getElementById('langMy').onclick=()=>chooseLanguage('my');document.getElementById('langEn').onclick=()=>chooseLanguage('en');
 search.oninput=filterResources;filter.onchange=renderActivities;chooseLanguage(language);
