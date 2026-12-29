@@ -4,6 +4,9 @@ on:
     branches: [main, news-ui-preview]
     paths:
       - 'news-*.js'
+      - 'member-*'
+      - 'member.css'
+      - 'supabase/member-requests.sql'
       - 'news-admin.html'
       - 'index.html'
       - 'app.js'
@@ -26,6 +29,9 @@ jobs:
       - run: |
           node --check app.js
           node --check news-admin.js
+          node --check member-api.js
+          node --check member-request.js
+          node --check member-admin.js
           node --test tests/news-api.test.cjs
   policy:
     runs-on: ubuntu-latest
@@ -52,6 +58,8 @@ jobs:
           psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f supabase/schema.sql
           psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f supabase/categories-migration.sql
           psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f tests/rls.sql
+          psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f supabase/member-requests.sql
+          psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f tests/member-rls.sql
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 8
@@ -65,3 +73,4 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/news-http.log 2>&1 &
           node tests/browser-news.cjs
           node tests/browser-public.cjs
+          node tests/browser-member.cjs

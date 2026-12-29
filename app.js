@@ -1,5 +1,9 @@
 'use strict';
 const pairs=[
+ ['ကတ်လျှောက်ရန်','Card requests'],['အသင်းဝင်ကတ် လျှောက်လွှာ','Community card requests'],['ကတ်အသစ် လျှောက်ရန်၊ သက်တမ်းတိုးရန် သို့မဟုတ် Admin ဆီ သီးသန့် ဆက်သွယ်ရန်။','Apply for a new card, renew a card, or contact the admin privately.'],['သီးသန့် လျှောက်ထားရန်','Apply privately'],
+ ['ဤ public website တွင် အဖွဲ့ဝင်စာရင်း၊ ကိုယ်ရေးအချက်အလက်နှင့် ရုံးတွင်းမှတ်တမ်းများကို မဖော်ပြပါ။ သီးသန့်ကတ်လျှောက်လွှာကို ခွင့်ပြုထားသော တာဝန်ခံများသာ ကြည့်ရှုနိုင်ပါသည်။','Member lists, personal information and office records are never displayed publicly here. Only authorised reviewers may access private card applications.'],
+ ['Public information · Private application inbox · No affiliation with listed service providers is implied.','Public information · Private application inbox · No affiliation with listed service providers is implied.'],
+
  ['အဖွဲ့အကြောင်း','About'],['လှုပ်ရှားမှုများ','Activities'],['အကူအညီ','Help'],['လုံခြုံရေး','Privacy'],
  ['အတူတကွ ခွန်အားဖြစ်စေမယ့်','Building strength'],['လူမှုအသိုင်းအဝိုင်း','Community'],
  ['Dai Community in Malaysia ၏ အများပြည်သူအတွက် သီးသန့်အချက်အလက်နှင့် အကူအညီရယူနိုင်မည့် လမ်းညွှန်စာမျက်နှာ။','Public information and trusted assistance resources for the Dai community in Malaysia.'],
@@ -21,7 +25,7 @@ const pairs=[
  ['လူသားချင်းစာနာမှုအကူအညီ','Humanitarian support'],['လူသားချင်းစာနာမှုနှင့် ကျန်းမာရေးဆိုင်ရာ အဖွဲ့အစည်း။ ဝန်ဆောင်မှုအတွက် တိုက်ရိုက်ဆက်သွယ်စစ်ဆေးပါ။','Humanitarian and health-related organisation. Contact directly to confirm services.'],
  ['တရားဝင် Website','Official website'],['တရားဝင် အချက်အလက်','Official information'],
  ['ရှာဖွေထားသည့် အဖွဲ့အစည်း မတွေ့ပါ။','No matching organisations.'],['သတိပြုရန်','Important information'],
- ['ဤ website မှာ စာရင်းသွင်းခြင်း၊ တရားဝင်လျှောက်လွှာတင်ခြင်း သို့မဟုတ် အရေးပေါ်ကူညီမှုကို လက်ခံခြင်း မရှိပါ။ တိုက်ရိုက်အကူအညီအတွက် ဖော်ပြထားသည့် အဖွဲ့အစည်းများ၏ official website ကိုသာ အသုံးပြုပါ။ ဝန်ဆောင်မှုရရှိမည်ဟု မည်သူကမျှ အာမခံမပေးနိုင်ပါ။','This website does not accept registrations, official applications or emergency requests. For assistance, contact the listed organisations through their official websites. Services and eligibility are not guaranteed.'],
+ ['ဤ website သည် အစိုးရ သို့မဟုတ် UNHCR လျှောက်လွှာများ၊ အရေးပေါ်ကူညီမှုများကို လက်ခံခြင်း မရှိပါ။ တိုက်ရိုက်အကူအညီအတွက် ဖော်ပြထားသည့် အဖွဲ့အစည်းများ၏ official website ကိုသာ အသုံးပြုပါ။ ဝန်ဆောင်မှုရရှိမည်ဟု မည်သူကမျှ အာမခံမပေးနိုင်ပါ။','This website does not accept registrations, official applications or emergency requests. For assistance, contact the listed organisations through their official websites. Services and eligibility are not guaranteed.'],
  ['အရင်းအမြစ်များ စစ်ဆေးခဲ့သည့်ရက် – ၂၀၂၆ ဒီဇင်ဘာ ၂၆။','Official source links checked: 26 December 2026.'],
  ['ကိုယ်ရေးအချက်အလက် လုံခြုံမှု','Your privacy'],
  ['ဤ public website သည် အဖွဲ့ဝင်များ၏ အမည်စာရင်း၊ နေရပ်လိပ်စာ၊ တရားဝင်မှတ်ပုံတင်အမှတ်၊ စာရွက်စာတမ်း၊ ကတ်စာရင်း၊ ရုံးတွင်းမှတ်တမ်းများကို သိမ်းဆည်းခြင်း၊ ဖော်ပြခြင်း မပြုပါ။','This public website does not collect or display member lists, addresses, official identification numbers, documents, card registers or internal office records.'],

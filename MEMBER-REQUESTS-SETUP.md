@@ -1,0 +1,14 @@
+# Private membership intake
+Three request types: new community card (18+), renewal (18+ and existing community card number), and contact admin. Guardian contact can be submitted without the child's data. This is not an emergency or government/UNHCR service.
+
+## Owner setup before launch
+1. Run `supabase/member-requests.sql` in the dedicated public-news Supabase project's SQL Editor (not in the private office project). Do not expose the `dcm_member_private` schema in the API. Never commit applicant information, photos, passwords or secret/service-role keys.
+2. Only grant specifically approved membership reviewers by verified Auth UUID in the dashboard:
+   `insert into dcm_member_private.reviewers(user_id,active) values ('<verified UUID>',true) on conflict(user_id) do update set active=true;`
+   News editors do not automatically qualify. Revoke by setting active=false. If none are active, intake is disabled.
+3. Before opening to real applicants, verify the live API and role permissions using synthetic data only. Confirm the owner has an appropriate privacy notice, process for reviewing, removing and responding to requests, and retention schedule. Delete closed requests when no longer required; database/provider backup retention may differ. Restrict access to trusted reviewers and require strong unique passwords.
+4. Keep public application and private reviewer links distinct. Do not send applicant records in public posts or external email. Reviewer can inspect one private photo, contact via the supplied number/email using approved channels, update status, and delete a closed request. Contact is not automatically sent. A request is not card issuance.
+5. Public intake is limited to 30/hr, 100/day, 3 submissions per email or phone/day, and 500 saved requests; this bounds ordinary abuse but is not full DDoS or bot protection. Before wider rollout consider additional server-side bot protection, monitoring and a dedicated intake project if needed.
+
+## Security model
+No direct grants to anonymous or authenticated clients on the private schema. Anonymous callers can check availability and submit only, not list, retrieve, download, update or self-grant. Validated, bounded JPEG bytes are kept in the private row, not in public storage. Browser re-encodes the photo to strip ordinary metadata, and the administrator views only an ephemeral JPEG blob. Crafted clients may bypass browser metadata stripping; do not download or share untrusted images. Reviewer access is checked on every server RPC against a separate allowlist, including revoked/restricted accounts. Browsers hold auth in memory and do not persist form data in app storage. The public repository contains source only, not private records. Provider-side logs and accounts with database ownership remain privileged.
