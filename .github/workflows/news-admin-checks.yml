@@ -1,0 +1,49 @@
+name: Public news admin security checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'news-*.js'
+      - 'news-admin.html'
+      - 'supabase/schema.sql'
+      - 'tests/**'
+      - '.github/workflows/news-admin-checks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check app.js
+          node --check news-admin.js
+          node --test tests/news-api.test.cjs
+  policy:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: dcmtest
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: synthetic-local-ci-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d dcmtest"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      PGPASSWORD: synthetic-local-ci-password
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f tests/auth-fixture.sql
+          psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f supabase/schema.sql
+          psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f tests/rls.sql

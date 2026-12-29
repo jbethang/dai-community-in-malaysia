@@ -1,0 +1,51 @@
+(function(root){
+'use strict';
+const CATEGORIES=['community','education','outreach','meeting','celebration','other'];
+function config(raw){
+ if(!raw||typeof raw.url!=='string'||typeof raw.publishableKey!=='string')return null;
+ let u;try{u=new URL(raw.url)}catch{return null}
+ if(u.protocol!=='https:'||!/^([a-z0-9-]+)\.supabase\.co$/.test(u.hostname)||u.username||u.password||u.port||u.pathname!=='/'||u.search||u.hash||!/^sb_publishable_[A-Za-z0-9_-]{16,}$/.test(raw.publishableKey))return null;
+ return {url:u.origin,key:raw.publishableKey};
+}
+function safeLink(value){if(!value)return '';let u;try{u=new URL(value)}catch{throw Error('Invalid link')};if(u.protocol!=='https:'||u.username||u.password)throw Error('Use a public HTTPS link');return u.href}
+function clean(value,max,required=false){const v=String(value??'').trim();if(v.length>max||(required&&!v))throw Error('Please check field lengths.');return v}
+function payload(raw){
+ const date=clean(raw.date,10,true);if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date+'T00:00:00Z'))||new Date(date+'T00:00:00Z').toISOString().slice(0,10)!==date)throw Error('Valid date required.');
+ if(!CATEGORIES.includes(raw.category))throw Error('Choose a valid category.');
+ if(raw.approved!==true)throw Error('Confirm the content is approved for public release.');
+ return {date,category:raw.category,title:clean(raw.title,160,true),summary:clean(raw.summary,6000,true),title_en:clean(raw.title_en,160),summary_en:clean(raw.summary_en,6000),location:clean(raw.location,160),link:safeLink(clean(raw.link,500)),approved:true,published:true};
+}
+function imagePath(path){return typeof path==='string'&&/^approved\/[0-9a-f-]{36}\.(jpg|png|webp)$/.test(path)}
+function validId(id){return typeof id==='string'&&/^[0-9a-f-]{36}$/.test(id)}
+function api(c,request=fetch){
+ if(!c)throw Error('Backend not connected.');
+ async function call(path,{method='GET',data,token,headers={}}={}){
+   const h={apikey:c.key,...headers};if(token)h.Authorization='Bearer '+token;
+   let body;if(data!==undefined){if(data instanceof Blob){body=data}else{h['Content-Type']='application/json';body=JSON.stringify(data)}}
+   const r=await request(c.url+path,{method,headers:h,body,credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer'});
+   if(!r.ok)throw Error('Request failed ('+r.status+'). Check connection, permissions or sign in again.');
+   const s=await r.text();return s?JSON.parse(s):null;
+ }
+ return {login:(email,password)=>call('/auth/v1/token?grant_type=password',{method:'POST',data:{email,password}}),
+   canPublish:token=>call('/rest/v1/rpc/dcm_can_publish',{method:'POST',data:{},token}),
+   account:token=>call('/auth/v1/user',{token}),
+   accountUpdate:(token,data)=>call('/auth/v1/user',{method:'PUT',token,data}),
+   logout:token=>call('/auth/v1/logout?scope=local',{method:'POST',token}),
+   feed:()=>call('/rest/v1/dcm_news?select=id,date,category,title,summary,title_en,summary_en,location,link,image_path&published=eq.true&approved=eq.true&order=date.desc,created_at.desc&limit=200'),
+   adminFeed:token=>call('/rest/v1/dcm_news?select=id,date,category,title,summary,title_en,summary_en,location,link,image_path,published&order=date.desc,created_at.desc&limit=200',{token}),
+   save:(token,data,id)=>{if(id&&!validId(id))throw Error('Invalid post ID');return call('/rest/v1/dcm_news'+(id?'?id=eq.'+id:''),{method:id?'PATCH':'POST',token,data,headers:{Prefer:'return=representation'}})},
+   unpublish:(token,id)=>{if(!validId(id))throw Error('Invalid post ID');return call('/rest/v1/dcm_news?id=eq.'+id,{method:'PATCH',token,data:{published:false},headers:{Prefer:'return=representation'}})},
+   upload:(token,path,file)=>{if(!imagePath(path))throw Error('Invalid image path');return call('/storage/v1/object/dcm-news-images/'+path,{method:'POST',token,data:file,headers:{'Content-Type':file.type,'x-upsert':'false'}})},
+   deleteImage:(token,path)=>{if(!imagePath(path))throw Error('Invalid image path');return call('/storage/v1/object/dcm-news-images',{method:'DELETE',token,data:{prefixes:[path]}})},
+   publicImage:path=>imagePath(path)?c.url+'/storage/v1/object/public/dcm-news-images/'+path:''
+ };
+}
+async function imageFile(file){
+ if(!file||!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size<12||file.size>2097152)throw Error('Choose JPG, PNG or WebP, up to 2 MB.');
+ const h=new Uint8Array(await file.slice(0,12).arrayBuffer());
+ const jpg=h[0]===255&&h[1]===216&&h[2]===255,png=[137,80,78,71,13,10,26,10].every((v,i)=>h[i]===v),webp=String.fromCharCode(...h.slice(0,4))==='RIFF'&&String.fromCharCode(...h.slice(8,12))==='WEBP';
+ if(!((file.type==='image/jpeg'&&jpg)||(file.type==='image/png'&&png)||(file.type==='image/webp'&&webp)))throw Error('Image format not recognised.');
+ return file;
+}
+const exports={CATEGORIES,config,safeLink,payload,imagePath,api,imageFile};if(typeof module==='object'&&module.exports)module.exports=exports;else root.DCM_NEWS=Object.freeze(exports)
+})(typeof window!=='undefined'?window:globalThis);

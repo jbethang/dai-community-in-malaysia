@@ -34,7 +34,8 @@ const dict=new Map();for(const p of pairs){dict.set(p[0],p);dict.set(p[1],p)}
 const textNodes=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;
 while(node=w.nextNode()){const value=node.nodeValue.trim(),pair=dict.get(value);if(pair&&!node.parentElement.closest('script,style,#activityFeed,#activityStatus'))textNodes.push({node,pair,original:node.nodeValue,value})}
 let language='my';try{if(localStorage.getItem('dcm-public-language')==='en')language='en'}catch{}
-let activities=[],loaded=false,loadError=false;
+let activities=[],loaded=false,loadError=false,remoteError=false;
+const remoteConfig=DCM_NEWS.config(window.DCM_NEWS_CONFIG), remoteAPI=remoteConfig?DCM_NEWS.api(remoteConfig):null;
 const search=document.getElementById('resourceSearch'),cards=[...document.querySelectorAll('#resources article')],empty=document.getElementById('noResources'),filter=document.getElementById('activityCategory');
 const categories={community:['လူမှုရေး','Community'],education:['ပညာရေး','Education'],outreach:['အသိုင်းအဝိုင်းကူညီမှု','Outreach'],meeting:['အစည်းအဝေး','Meeting'],celebration:['အခမ်းအနား','Celebration'],other:['အခြား','Other']};
 const translate=(my,en)=>language==='en'?en:my;
@@ -42,10 +43,11 @@ const elem=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.
 function filterResources(){const q=search.value.trim().toLowerCase();let n=0;for(const c of cards){const match=(c.dataset.search+' '+c.textContent).toLowerCase().includes(q);c.hidden=!match;n+=Number(match)}empty.hidden=!!n}
 function renderActivities(){const parent=document.getElementById('activityFeed'),status=document.getElementById('activityStatus');parent.replaceChildren();if(!loaded){status.hidden=false;status.textContent=loadError?translate('သတင်းများ ရယူမရသေးပါ။ နောက်မှ ပြန်ကြည့်ပါ။','Could not load activity updates. Please try again later.'):translate('အတည်ပြုထားသော သတင်းများကို ရယူနေပါသည်။','Loading approved activity updates…');return}
  const items=activities.filter(a=>!filter.value||a.category===filter.value);
- status.hidden=items.length>0;status.textContent=activities.length?translate('ဤအမျိုးအစားတွင် သတင်းမရှိသေးပါ။','No activities in this category.'):translate('လောလောဆယ် အတည်ပြုပြီး အများပြည်သူထံ ထုတ်ပြန်ထားသော activity သတင်း မရှိသေးပါ။','No community activity announcements have been published yet.');
+ status.hidden=items.length>0&&!remoteError;status.textContent=remoteError?translate('လက်ရှိ live သတင်းအသစ်များ ရယူမရသေးပါ။ ရှိပြီးသား အများသုံးသတင်းများကို ပြသထားသည်။','Live updates are temporarily unavailable. Showing existing public announcements, if any.'):activities.length?translate('ဤအမျိုးအစားတွင် သတင်းမရှိသေးပါ။','No activities in this category.'):translate('လောလောဆယ် အတည်ပြုပြီး အများပြည်သူထံ ထုတ်ပြန်ထားသော activity သတင်း မရှိသေးပါ။','No community activity announcements have been published yet.');
  for(const a of items){const c=elem('article',null,'activity-card');let d=a.date;try{d=new Intl.DateTimeFormat(language==='en'?'en-GB':'my-MM',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(a.date+'T00:00:00Z'))}catch{}
  c.append(elem('span',translate(...(categories[a.category]||categories.other))+' · '+d,'tag'),elem('h3',language==='en'?(a.titleEn||a.title):a.title),elem('p',language==='en'?(a.summaryEn||a.summary):a.summary));
  if(a.location)c.append(elem('p',a.location,'activity-meta'));if(a.link){try{let u=new URL(a.link);if(u.protocol==='https:'&&!u.username&&!u.password){const link=elem('a',translate('ပိုမိုဖတ်ရှုရန်','More details'),'btn outline');link.href=u.href;link.target='_blank';link.rel='noopener noreferrer';c.append(link)}}catch{}}
+ if(a.image_path&&remoteAPI){const u=remoteAPI.publicImage(a.image_path);if(u){const im=elem('img',null,'news-image');im.src=u;im.alt=translate('အများပြည်သူအတွက် သတင်းဓာတ်ပုံ','Public activity photo');im.loading='lazy';c.prepend(im)}}
  parent.append(c)
  }
 }
@@ -55,4 +57,12 @@ function chooseLanguage(lang){language=lang;document.documentElement.lang=lang;d
 }
 document.getElementById('langMy').onclick=()=>chooseLanguage('my');document.getElementById('langEn').onclick=()=>chooseLanguage('en');
 search.oninput=filterResources;filter.onchange=renderActivities;chooseLanguage(language);
-fetch('activities.json',{cache:'no-store',credentials:'omit'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{if(data.schema!==1||!Array.isArray(data.activities))throw Error();activities=data.activities.filter(a=>a&&typeof a.title==='string'&&typeof a.summary==='string'&&/^\d{4}-\d\d-\d\d$/.test(a.date)&&a.category in categories).slice(0,200).sort((a,b)=>b.date.localeCompare(a.date));loaded=true;renderActivities()}).catch(()=>{loadError=true;renderActivities()});
+async function loadActivities(){
+ const local=fetch('activities.json',{cache:'no-store',credentials:'omit'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{if(d.schema!==1||!Array.isArray(d.activities))throw Error();return d.activities});
+ const remote=remoteAPI?remoteAPI.feed().then(rows=>{if(!Array.isArray(rows))throw Error();return rows.map(r=>({...r,titleEn:r.title_en,summaryEn:r.summary_en}))}):Promise.resolve([]);
+ const [a,b]=await Promise.allSettled([local,remote]);remoteError=!!remoteAPI&&b.status==='rejected';
+ if(a.status==='rejected'&&b.status==='rejected'){loadError=true;renderActivities();return}
+ if(a.status==='rejected'&&!remoteAPI){loadError=true;renderActivities();return}
+ activities=[...(b.status==='fulfilled'?b.value:[]),...(a.status==='fulfilled'?a.value:[])].filter(a=>a&&typeof a.title==='string'&&typeof a.summary==='string'&&/^\d{4}-\d\d-\d\d$/.test(a.date)&&Object.hasOwn(categories,a.category)).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,200);loaded=true;renderActivities();
+}
+loadActivities();
