@@ -72,3 +72,7 @@ html[data-text-size="large"]{font-size:18px}html[data-text-size="extra"]{font-si
 .has-site-menu .more-menu{position:absolute;top:calc(100% + 7px);right:0;z-index:6;min-width:172px;padding:7px;background:var(--surface);border:1px solid var(--line);border-radius:13px;box-shadow:0 10px 36px #153f2f26}
 .has-site-menu .more-menu .settings-button{width:100%;justify-content:start;min-height:44px;border:0;white-space:nowrap;text-align:left}
 .more-toggle:focus-visible,.more-menu button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+
+/* Responsive contact layout: phone 1, tablet 2, desktop 3 columns. */
+@media(min-width:1050px){.contact-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.contact-card{padding:22px}}
+@media(max-width:360px){.has-site-menu .top .brand span{min-width:0;overflow-wrap:anywhere}.has-site-menu .top .brand{gap:7px}.has-site-menu .menu-toggle{padding:8px;gap:5px}.has-site-menu .top .brand strong{font-size:.88rem}.has-site-menu .top .brand .brand-slogan{font-size:.68rem}.drawer-head{padding-inline:15px}.drawer-nav{padding-inline:12px}}

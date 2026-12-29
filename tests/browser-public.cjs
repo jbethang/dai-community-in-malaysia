@@ -1,6 +1,6 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 (async()=>{const browser=await chromium.launch({headless:true});try{
-for(const width of [390,820,1440]){
+for(const width of [320,390,768,820,1024,1440,1920]){
  const p=await browser.newPage({viewport:{width,height:960},reducedMotion:'reduce'});const errors=[];p.on('pageerror',e=>errors.push(e.message));
  await p.route('https://lobsoztiixidqclyhith.supabase.co/**',async r=>{
  const req=r.request(),headers={'access-control-allow-origin':'*','access-control-allow-headers':'apikey,authorization,content-type,prefer','access-control-allow-methods':'GET,OPTIONS','content-type':'application/json'};
@@ -28,7 +28,7 @@ assert.equal(await p.locator('#importantFeed article').count(),1);
  assert.match(await p.locator('#importantFeed').textContent(),/Synthetic important announcement/);
  await p.locator('#settingsReset').click();assert.equal(await p.locator('html').getAttribute('data-text-size'),'normal');
  assert.ok(await p.locator('.unity-art img').evaluate(img=>img.complete&&img.naturalWidth===925));
- assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'horizontal overflow at '+width);
+ assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'horizontal overflow at '+width);const columns=await p.locator('.contact-grid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length);assert.equal(columns,width<=620?1:width>=1050?3:2);
  assert.deepEqual(errors,[]);console.log('Public browser checks passed at '+width+'px');await p.close()
 }
 const p=await browser.newPage();await p.goto('http://127.0.0.1:8765/news-admin.html');assert.equal(await p.locator('#post-form [name=category] option').count(),20);await p.close();
