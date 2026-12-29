@@ -1,5 +1,6 @@
 'use strict';
 const pairs=[
+ ['နှလုံးသား','Hearts'],['အတွေးအမြင်','Heads'],['လက်များ','Hands'],['အတူတကွ','Together'],
  ['သတင်းများ ကြည့်ရန်','Browse news'],['မြန်မာ · English','Myanmar · English'],['သီးသန့် လျှောက်လွှာ','Private requests'],['ရုံး၏ ထုတ်ပြန်ချက်များ','Official updates'],['အသင်းဝင်များ','Members'],['အတူတကွ ဆက်သွယ်ကူညီခြင်း','Connected as a community'],['အသင်းဝင်များအတွက် ရုံးဝန်ဆောင်မှုနှင့် အသုံးဝင်သော အချက်အလက်များ တစ်နေရာတည်းတွင်။','Office services and useful information for community members in one place.'],['အရင်းအမြစ်များနှင့် တရားဝင် Link များ','Resources and official links'],['အသင်းဝင်ကတ်နှင့် ဆက်သွယ်ရန်','Community card and contact requests'],['ရုံးဖုန်း၊ အီးမေးလ်နှင့် ရုံးချိန်','Office phone, email and hours'],
 
  ['လျှောက်ထားပုံ အဆင့်ဆင့်','How to apply'],['ကတ်အသစ်၊ သက်တမ်းတိုး သို့မဟုတ် ဆက်သွယ်ရန်ကို ရွေးပါ။','Choose a new card, renewal or contact request.'],['လိုအပ်သော အချက်အလက်နှင့် ဓာတ်ပုံကို ဖြည့်ပြီး လုံခြုံစွာ ပေးပို့ပါ။','Fill in the required information and photo and submit privately.'],['ရရှိလာသော Reference နံပါတ်ကို သိမ်းထားပါ။ ရုံးမှ စစ်ဆေးပြီး ဆက်သွယ်ပါမည်။','Save the reference number. The office will review and contact you.'],['မကြာခဏ မေးလေ့ရှိသော မေးခွန်းများ','Frequently asked questions'],['အသင်းဝင်ကတ်သည် UNHCR ကတ် ဖြစ်ပါသလား။','Is the community card a UNHCR card?'],['မဟုတ်ပါ။ Dai Community ၏ အသင်းဝင်ကတ်သာ ဖြစ်ပါသည်။','No. It is a Dai Community membership card only.'],['အသက် ၁၈ နှစ်အောက် ဖြစ်ပါက မည်သို့လုပ်ရမည်နည်း။','What if the applicant is under 18?'],['အရွယ်ရောက်ပြီးသော အုပ်ထိန်းသူက Admin ဆီ ဦးစွာ ဆက်သွယ်ပါ။ ကလေး၏ ကိုယ်ရေးအချက်အလက်နှင့် ဓာတ်ပုံကို မပို့ပါနှင့်။','An adult guardian should contact admin first without sending the child’s details or photo.'],['လျှောက်လွှာပေးပို့ပြီးနောက် ဘာလုပ်ရမည်နည်း။','What happens after submitting?'],['Reference နံပါတ်ကို သိမ်းထားပါ။ လျှောက်လွှာ ပေးပို့ခြင်းသည် ကတ်ထုတ်ပေးရန် အတည်ပြုချက် မဟုတ်ပါ။','Save the reference number. Submitting does not guarantee approval.'],
@@ -114,3 +115,11 @@ async function loadActivities(){
 }
 loadActivities();
 const yearLabel=document.getElementById('copyrightYear');if(yearLabel)yearLabel.textContent=String(new Date().getFullYear());
+
+// Reveal the real community content once as it becomes visible; never hide content.
+if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const reveal=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add('reveal-in');reveal.unobserve(entry.target)}
+ },{threshold:.12});
+ for(const card of document.querySelectorAll('.community-banner,.hero,.pathway-grid>a,.overview article,.resource-grid article,.contact-card,.privacy,.membership-guide'))reveal.observe(card);
+}
