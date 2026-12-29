@@ -90,3 +90,11 @@
 @font-face{font-family:"DCM Pyidaungsu";src:url("fonts/Pyidaungsu-Regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"DCM Pyidaungsu";src:url("fonts/Pyidaungsu-Bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
 .letter-paper.font-pyidaungsu{font-family:"DCM Pyidaungsu","DCM Noto Sans Myanmar",sans-serif}
+
+/* Clip only the decorative watermark, never the document content. */
+.letter-watermark{transform:none;overflow:hidden}
+.letter-watermark span{display:block;transform:rotate(-38deg);white-space:nowrap}
+.letter-layout,.letter-preview-pane,#letterPreview,.letter-paper{max-width:100%;min-width:0}
+.letter-paper{max-width:210mm}.letter-layout input,.letter-layout select,.letter-layout textarea{min-width:0;max-width:100%;width:100%}
+.letter-layout input[type=checkbox]{width:auto}
+@media print{#letterPrintRoot .letter-watermark{transform:none;overflow:hidden}#letterPrintRoot .letter-paper{max-width:none}}
