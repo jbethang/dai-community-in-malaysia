@@ -61,7 +61,7 @@ function filterResources(){const q=search.value.trim().toLowerCase();let n=0;for
 const activeSlides=[];
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 const connectionMotion=document.getElementById('connectionMotion'),connectionVisual=document.getElementById('connectionVisual');let connectionPaused=reducedMotion.matches;
-function syncConnectionMotion(){connectionVisual.classList.toggle('motion-paused',connectionPaused);connectionMotion.textContent=connectionPaused?translate('လှုပ်ရှားမှုဖွင့်ရန်','Play animation'):translate('လှုပ်ရှားမှုပိတ်ရန်','Pause animation');connectionMotion.setAttribute('aria-pressed',String(connectionPaused))}
+function syncConnectionMotion(){connectionVisual.classList.toggle('motion-paused',connectionPaused);connectionMotion.setAttribute('aria-label',connectionPaused?translate('လှုပ်ရှားမှုဖွင့်ရန်','Play animation'):translate('လှုပ်ရှားမှုပိတ်ရန်','Pause animation'));connectionMotion.setAttribute('aria-pressed',String(connectionPaused))}
 connectionMotion.addEventListener('click',()=>{connectionPaused=!connectionPaused;syncConnectionMotion()});syncConnectionMotion();
 
 function renderGallery(target,record){
