@@ -1,5 +1,6 @@
 'use strict';
 const pairs=[
+ ['ရုံးဝန်ဆောင်မှု','Office services'],
  ['နှလုံးသား','Hearts'],['အတွေးအမြင်','Heads'],['လက်များ','Hands'],['အတူတကွ','Together'],
  ['သတင်းများ ကြည့်ရန်','Browse news'],['မြန်မာ · English','Myanmar · English'],['သီးသန့် လျှောက်လွှာ','Private requests'],['ရုံး၏ ထုတ်ပြန်ချက်များ','Official updates'],['အသင်းဝင်များ','Members'],['အတူတကွ ဆက်သွယ်ကူညီခြင်း','Connected as a community'],['အသင်းဝင်များအတွက် ရုံးဝန်ဆောင်မှုနှင့် အသုံးဝင်သော အချက်အလက်များ တစ်နေရာတည်းတွင်။','Office services and useful information for community members in one place.'],['အရင်းအမြစ်များနှင့် တရားဝင် Link များ','Resources and official links'],['အသင်းဝင်ကတ်နှင့် ဆက်သွယ်ရန်','Community card and contact requests'],['ရုံးဖုန်း၊ အီးမေးလ်နှင့် ရုံးချိန်','Office phone, email and hours'],
 

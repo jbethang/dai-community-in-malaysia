@@ -126,31 +126,29 @@ html[data-text-size="large"]{font-size:18px}html[data-text-size="extra"]{font-si
 @media(max-width:620px){.hero{grid-template-columns:1fr;padding:20px 16px}.hero .connected-card{display:grid}.banner-actions{display:grid;grid-template-columns:1fr}.banner-actions .btn{width:100%}.pathway-grid{gap:8px}.pathway-grid>a{padding:12px;min-height:150px}.pathway-grid strong{font-size:.91rem}.pathway-grid small{font-size:.78rem}.community-pathways{padding-top:20px}}
 
 
-/* Hearts, heads and hands motif, drawn for the community's own motto. */
-.motto-diagram{display:block;width:100%;max-width:460px;height:auto;margin:auto;overflow:visible}
-.motto-track{stroke:#f2df9e55;stroke-width:2.5}.motto-track-dash{stroke:#f2d491;stroke-width:2.3;stroke-dasharray:5 11;stroke-linecap:round;animation:motto-flow 8s linear infinite}
-.motto-node{transform-box:fill-box;transform-origin:center;animation:motto-float 5s ease-in-out infinite}
-.motto-head{animation-delay:-1.45s}.motto-hands{animation-delay:-2.8s}
-.motto-ring{fill:#ffffff09;stroke:#f1d88a85;stroke-width:1.5}.motto-orb{fill:#ffffff15;stroke:#e5c879;stroke-width:1.7}
-.motto-heart .motto-orb{fill:#587d6929}.motto-head .motto-orb{fill:#e5c87924}.motto-hands .motto-orb{fill:#1e775c55}
-.motto-heart-shape{fill:#e8b765;stroke:#fff2c8;stroke-width:1.6;stroke-linejoin:round}
-.motto-symbol{fill:none;stroke:#f8e7b7;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}.motto-highlight{fill:none;stroke:#fff5d5;stroke-width:2.1;stroke-linecap:round}
-.motto-sparkle{fill:#f4d98e;animation:motto-glimmer 3.5s ease-in-out infinite}
-.motto-labels{margin-top:-3px;grid-template-columns:1fr 1.2fr 1fr}.motto-labels span,.motto-labels strong{color:#fff3d3!important}.connected-card .motto-together{margin:6px 0 0;font-weight:800;font-size:1rem;letter-spacing:.025em;color:#f4d98e}
-.motion-paused .motto-node,.motion-paused .motto-track-dash,.motion-paused .motto-sparkle{animation-play-state:paused}
-@keyframes motto-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@keyframes motto-flow{to{stroke-dashoffset:-64}}
-@keyframes motto-glimmer{0%,100%{opacity:.45}50%{opacity:1}}
-@media(max-width:620px){.motto-diagram{max-width:340px}.motto-labels{gap:3px}}
-@media(prefers-reduced-motion:reduce){.motto-node,.motto-track-dash,.motto-sparkle{animation:none}}
-
+/* Community network, centered on the organisation's own logo. */
+.community-network{display:block;width:100%;max-width:460px;height:auto;margin:auto;overflow:visible}
+.network-orbit{fill:none;stroke:#e5c87932;stroke-width:1.5;stroke-dasharray:4 8}
+.network-link{stroke:#f2df9e6d;stroke-width:3;stroke-linecap:round}.network-flow{stroke:#f9e5a5;stroke-width:3;stroke-dasharray:4 9;stroke-linecap:round;animation:network-flow 4.5s linear infinite}
+.network-halo{fill:#e5c87915;stroke:#e5c87954;stroke-width:1.7;transform-box:fill-box;transform-origin:center;animation:network-halo 3.8s ease-in-out infinite}
+.network-center{fill:#fff;border:0;stroke:#e7c878;stroke-width:2.7}
+.network-node{transform-box:fill-box;transform-origin:center;animation:network-node-float 5s ease-in-out infinite}
+.network-members{animation-delay:-1.2s}.network-aid{animation-delay:-2.6s}
+.network-orb{fill:#ffffff14;stroke:#dfc06c;stroke-width:1.8}.network-office .network-orb{fill:#e5c87935}.network-members .network-orb{fill:#8bc7ae33}.network-aid .network-orb{fill:#fff0af24}
+.network-icon{fill:none;stroke:#fff0c5;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.network-stars{fill:#f7da8e;animation:network-stars 4s ease-in-out infinite}
+.network-labels{grid-template-columns:1fr 1.2fr 1fr;gap:5px;margin-top:0}.connected-card .network-labels span,.connected-card .network-labels strong{color:#fff3d3}.connected-card .network-caption{font-size:.91rem;font-weight:750;margin:7px 0 0;color:#f1d68e}
+.motion-paused .network-flow,.motion-paused .network-halo,.motion-paused .network-node,.motion-paused .network-stars{animation-play-state:paused}
+@keyframes network-flow{to{stroke-dashoffset:-52}}
+@keyframes network-halo{0%,100%{opacity:.5;transform:scale(.96)}50%{opacity:1;transform:scale(1.045)}}
+@keyframes network-node-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes network-stars{0%,100%{opacity:.35}50%{opacity:1}}
+@media(max-width:620px){.community-network{max-width:340px}.network-labels{gap:3px}}
+@media(prefers-reduced-motion:reduce){.network-flow,.network-halo,.network-node,.network-stars{animation:none}}
 /* Lightweight, one-time reveal and subtle brand micro-interactions. */
 .reveal-in{animation:community-reveal .62s cubic-bezier(.2,.75,.3,1) both}
 @keyframes community-reveal{from{opacity:.65;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
-.motto-ring{animation:motto-ring-glow 4.8s ease-in-out infinite}
-.motto-head .motto-ring{animation-delay:-1.5s}.motto-hands .motto-ring{animation-delay:-3s}
-.motion-paused .motto-ring{animation-play-state:paused}
-@keyframes motto-ring-glow{0%,100%{stroke-opacity:.5}50%{stroke-opacity:1}}
+
 @media(hover:hover){
  .contact-icon,.ui-icon{transition:transform .25s ease}
  .contact-card:hover .contact-icon,.overview article:hover .ui-icon{transform:translateY(-2px) rotate(-4deg) scale(1.06)}
@@ -160,4 +158,4 @@ html[data-text-size="large"]{font-size:18px}html[data-text-size="extra"]{font-si
  .banner-actions .btn{transition:transform .2s,box-shadow .2s}
  .banner-actions .btn:hover{transform:translateY(-2px);box-shadow:0 7px 17px #153f2f1c}
 }
-@media(prefers-reduced-motion:reduce){.reveal-in,.motto-ring{animation:none}.contact-icon,.ui-icon,.pathway-number,.pathway-arrow,.banner-actions .btn{transition:none}.contact-card:hover .contact-icon,.overview article:hover .ui-icon,.pathway-grid>a:hover .pathway-number,.pathway-grid>a:hover .pathway-arrow,.banner-actions .btn:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.reveal-in{animation:none}.contact-icon,.ui-icon,.pathway-number,.pathway-arrow,.banner-actions .btn{transition:none}.contact-card:hover .contact-icon,.overview article:hover .ui-icon,.pathway-grid>a:hover .pathway-number,.pathway-grid>a:hover .pathway-arrow,.banner-actions .btn:hover{transform:none}}
