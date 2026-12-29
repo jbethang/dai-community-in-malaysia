@@ -67,12 +67,6 @@ html[data-text-size="large"]{font-size:18px}html[data-text-size="extra"]{font-si
 .copyright-line a{text-decoration:none}.copyright-line a:hover{text-decoration:underline}
 @media(max-width:620px){.copyright-line{justify-content:flex-start;gap:14px;line-height:1.6}}
 
-.more-controls{position:relative;flex:none}
-.more-toggle{width:45px;height:44px;display:grid;place-items:center;border:1px solid #b9d3c4;border-radius:12px;background:var(--surface);color:var(--green);font-size:1.8rem;font-weight:800;line-height:1;cursor:pointer}
-.has-site-menu .more-menu{position:absolute;top:calc(100% + 7px);right:0;z-index:6;min-width:172px;padding:7px;background:var(--surface);border:1px solid var(--line);border-radius:13px;box-shadow:0 10px 36px #153f2f26}
-.has-site-menu .more-menu .settings-button{width:100%;justify-content:start;min-height:44px;border:0;white-space:nowrap;text-align:left}
-.more-toggle:focus-visible,.more-menu button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
-
 /* Responsive contact layout: phone 1, tablet 2, desktop 3 columns. */
 @media(min-width:1050px){.contact-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.contact-card{padding:22px}}
 @media(max-width:360px){.has-site-menu .top .brand span{min-width:0;overflow-wrap:anywhere}.has-site-menu .top .brand{gap:7px}.has-site-menu .menu-toggle{padding:8px;gap:5px}.has-site-menu .top .brand strong{font-size:.88rem}.has-site-menu .top .brand .brand-slogan{font-size:.68rem}.drawer-head{padding-inline:15px}.drawer-nav{padding-inline:12px}}
@@ -80,3 +74,13 @@ html[data-text-size="large"]{font-size:18px}html[data-text-size="extra"]{font-si
 .membership-guide{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:18px 20px;margin-top:16px;box-shadow:var(--shadow)}
 .membership-guide h3{font-size:1.1rem;color:var(--green);margin:8px 0 10px}.membership-guide ol{padding-left:1.45rem;margin:0 0 18px}.membership-guide li{padding:4px 0}
 .membership-guide details{border-top:1px solid var(--line);padding:10px 0}.membership-guide summary{font-weight:700;cursor:pointer}.membership-guide details p{margin:8px 0 0;color:var(--muted)}
+
+/* Self-hosted SIL OFL Noto Myanmar Unicode fonts; used only when selected. */
+@font-face{font-family:"DCM Noto Sans Myanmar";src:url("fonts/NotoSansMyanmar.woff") format("woff");font-display:swap;font-weight:400;font-style:normal}
+@font-face{font-family:"DCM Noto Serif Myanmar";src:url("fonts/NotoSerifMyanmar.woff") format("woff");font-display:swap;font-weight:400;font-style:normal}
+.font-system h3,.font-system p{font-family:system-ui,-apple-system,"Noto Sans Myanmar","Myanmar Text",sans-serif}
+.font-myanmar-sans h3,.font-myanmar-sans p{font-family:"DCM Noto Sans Myanmar","Myanmar Text",sans-serif}
+.font-myanmar-serif h3,.font-myanmar-serif p{font-family:"DCM Noto Serif Myanmar","Myanmar Text",serif}
+.public-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%;margin:10px 0}.public-photo-grid img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:10px}.public-photo-grid .gallery-cover{grid-column:1/-1}.public-photo-grid .gallery-cover img{object-fit:contain;background:#f2f6f2}.public-photo-grid a{display:block;min-width:0}.public-photo-grid a:hover img{outline:2px solid var(--green)}
+
+.photo-gallery-more summary{font-weight:750;color:var(--green);cursor:pointer;padding:10px;border:1px solid var(--line);border-radius:9px;background:#f2f8f2}

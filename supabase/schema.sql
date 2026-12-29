@@ -19,6 +19,8 @@ create table if not exists public.dcm_news (
   id uuid primary key default gen_random_uuid(),
   date date not null,
   category text not null check (category in ('community','education','outreach','meeting','celebration','other','announcement','news','health','legal','humanitarian','employment','sports','culture','youth','family','volunteer','fundraising','emergency','training')),
+  font_style text not null default 'system' check (font_style in ('system','myanmar-sans','myanmar-serif')),
+  gallery_paths text[] not null default '{}' check (cardinality(gallery_paths)<=30 and array_position(gallery_paths,null) is null and (cardinality(gallery_paths)=0 or array_to_string(gallery_paths,',') ~ '^((approved/[0-9a-f-]{36}\.(jpg|png|webp)|archive/(futsal-2026|culture-2026-part-two)/[a-z]+-[0-9]{2}\.webp)(,|$))+$')),
   title text not null check (length(trim(title)) between 1 and 160),
   summary text not null check (length(trim(summary)) between 1 and 6000),
   title_en text not null default '' check (length(title_en) <= 160),
@@ -32,7 +34,7 @@ create table if not exists public.dcm_news (
 );
 revoke all on public.dcm_news from public, anon, authenticated;
 grant select on public.dcm_news to anon, authenticated;
-grant insert (date,category,title,summary,title_en,summary_en,location,link,image_path,published,approved), update (date,category,title,summary,title_en,summary_en,location,link,image_path,published,approved) on public.dcm_news to authenticated;
+grant insert (date,category,font_style,gallery_paths,title,summary,title_en,summary_en,location,link,image_path,published,approved), update (date,category,font_style,gallery_paths,title,summary,title_en,summary_en,location,link,image_path,published,approved) on public.dcm_news to authenticated;
 alter table public.dcm_news enable row level security;
 drop policy if exists news_public_read on public.dcm_news;
 create policy news_public_read on public.dcm_news for select to anon, authenticated using (published and approved);

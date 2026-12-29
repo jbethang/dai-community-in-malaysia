@@ -14,6 +14,11 @@ on:
       - 'styles.css'
       - 'supabase/categories-migration.sql'
       - 'supabase/schema.sql'
+      - 'supabase/font-style-migration.sql'
+      - 'supabase/gallery-migration.sql'
+      - 'supabase/community-event-archive.sql'
+      - 'fonts/**'
+      - 'archive/**'
       - 'tests/**'
       - '.github/workflows/news-admin-checks.yml'
   workflow_dispatch:
@@ -59,9 +64,13 @@ jobs:
           psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f tests/auth-fixture.sql
           psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f supabase/schema.sql
           psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f supabase/categories-migration.sql
+          psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f supabase/font-style-migration.sql
+          psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f supabase/gallery-migration.sql
           psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f tests/rls.sql
+          psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f tests/font-rls.sql
           psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f supabase/member-requests.sql
           psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f tests/member-rls.sql
+          psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f supabase/community-event-archive.sql
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 8
