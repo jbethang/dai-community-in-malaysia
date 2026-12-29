@@ -16,7 +16,7 @@ for(const width of [390,820,1440]){
  assert.equal(await p.locator('#menuClose').evaluate(el=>document.activeElement===el),true);
  const groups=p.locator('#siteMenu details');await groups.nth(0).locator('summary').click();assert.equal(await groups.nth(0).evaluate(el=>el.open),true);
  await groups.nth(1).locator('summary').click();await p.waitForFunction(()=>!document.querySelector('#siteMenu details').open);assert.equal(await groups.nth(1).evaluate(el=>el.open),true);
- await p.keyboard.press('Escape');await p.waitForFunction(()=>!document.getElementById('siteMenu').open);assert.equal(await p.locator('#menuButton').getAttribute('aria-expanded'),'false');
+ await p.keyboard.press('Escape');await p.waitForFunction(()=>!document.getElementById('siteMenu').open&&document.getElementById('menuButton').getAttribute('aria-expanded')==='false');assert.equal(await p.locator('#menuButton').getAttribute('aria-expanded'),'false');
  await p.locator('#menuButton').click();await p.locator('#menuClose').click();await p.waitForFunction(()=>!document.getElementById('siteMenu').open);
  await p.locator('#menuButton').click();await groups.nth(1).locator('a[href="#importantAnnouncements"]').click();await p.waitForFunction(()=>!document.getElementById('siteMenu').open&&location.hash==='#importantAnnouncements');
 assert.equal(await p.locator('#importantFeed article').count(),1);
