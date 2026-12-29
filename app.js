@@ -1,5 +1,7 @@
 'use strict';
 const pairs=[
+ ['မီနူး','Menu'],['ပင်မစာမျက်နှာ','Home'],['ကျွန်ုပ်တို့အကြောင်း','Who we are'],['ကျွန်ုပ်တို့၏ လုပ်ငန်းများ','What we do'],['ရုံး၏ အရေးကြီးထုတ်ပြန်ချက်များ','Official & important statements'],['အသင်းဝင် ဝန်ဆောင်မှုများ','Community services'],['အရင်းအမြစ်များ','Resources'],['Admin သို့ သီးသန့်ဆက်သွယ်ရန်','Contact admin privately'],['Website ဆက်တင်များ','Website settings'],
+
  ['ကတ်လျှောက်ရန်','Card requests'],['အသင်းဝင်ကတ် လျှောက်လွှာ','Community card requests'],['ကတ်အသစ် လျှောက်ရန်၊ သက်တမ်းတိုးရန် သို့မဟုတ် Admin ဆီ သီးသန့် ဆက်သွယ်ရန်။','Apply for a new card, renew a card, or contact the admin privately.'],['သီးသန့် လျှောက်ထားရန်','Apply privately'],
  ['ဤ public website တွင် အဖွဲ့ဝင်စာရင်း၊ ကိုယ်ရေးအချက်အလက်နှင့် ရုံးတွင်းမှတ်တမ်းများကို မဖော်ပြပါ။ သီးသန့်ကတ်လျှောက်လွှာကို ခွင့်ပြုထားသော တာဝန်ခံများသာ ကြည့်ရှုနိုင်ပါသည်။','Member lists, personal information and office records are never displayed publicly here. Only authorised reviewers may access private card applications.'],
  ['Public information · Private application inbox · No affiliation with listed service providers is implied.','Public information · Private application inbox · No affiliation with listed service providers is implied.'],

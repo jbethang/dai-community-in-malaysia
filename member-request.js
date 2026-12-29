@@ -8,7 +8,7 @@ function typeChange(){
  document.getElementById('card-field').hidden=!renewal;fields.card.required=renewal;fields.card.disabled=!renewal;
  fields.message.required=!card;if(!card){fields.age.value='';fields.photo.value=''}if(!renewal)fields.card.value='';
 }
-fields.kind.addEventListener('change',typeChange);typeChange();
+fields.kind.addEventListener('change',typeChange);if(new URLSearchParams(location.search).get('type')==='contact')fields.kind.value='contact';typeChange();
 (async()=>{try{if(await api?.available()!==true)throw Error();document.getElementById('form-card').hidden=false;avail.textContent='လျှောက်လွှာတင်နိုင်ပါသည် / Applications open.'}catch{avail.textContent='လက်ရှိ လျှောက်လွှာတင်၍ မရသေးပါ။ / Requests are not available yet.'}})();
 form.addEventListener('submit',async e=>{
  e.preventDefault();if(submit.disabled)return;submit.disabled=true;result.textContent='ပို့နေပါသည် / Submitting…';

@@ -10,6 +10,7 @@ on:
       - 'news-admin.html'
       - 'index.html'
       - 'app.js'
+      - 'site-menu.js'
       - 'styles.css'
       - 'supabase/categories-migration.sql'
       - 'supabase/schema.sql'
@@ -28,6 +29,7 @@ jobs:
           node-version: '22'
       - run: |
           node --check app.js
+          node --check site-menu.js
           node --check news-admin.js
           node --check member-api.js
           node --check member-request.js
