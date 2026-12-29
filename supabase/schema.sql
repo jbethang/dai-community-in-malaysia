@@ -18,7 +18,7 @@ grant execute on function public.dcm_can_publish() to authenticated;
 create table if not exists public.dcm_news (
   id uuid primary key default gen_random_uuid(),
   date date not null,
-  category text not null check (category in ('community','education','outreach','meeting','celebration','other')),
+  category text not null check (category in ('community','education','outreach','meeting','celebration','other','announcement','news','health','legal','humanitarian','employment','sports','culture','youth','family','volunteer','fundraising','emergency','training')),
   title text not null check (length(trim(title)) between 1 and 160),
   summary text not null check (length(trim(summary)) between 1 and 6000),
   title_en text not null default '' check (length(title_en) <= 160),

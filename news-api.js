@@ -1,6 +1,7 @@
 (function(root){
 'use strict';
-const CATEGORIES=['community','education','outreach','meeting','celebration','other'];
+const CATEGORY_LABELS=Object.freeze({"community":["လူမှုရေး","Community"],"education":["ပညာရေး","Education"],"outreach":["အသိုင်းအဝိုင်းကူညီမှု","Outreach"],"meeting":["အစည်းအဝေး","Meeting"],"celebration":["အခမ်းအနား","Celebration"],"other":["အခြား","Other"],"announcement":["အရေးကြီးထုတ်ပြန်ချက်","Important announcement"],"news":["သတင်း","Community news"],"health":["ကျန်းမာရေး","Health"],"legal":["ဥပဒေဆိုင်ရာ အချက်အလက်","Legal information"],"humanitarian":["လူသားချင်းစာနာမှု အကူအညီ","Humanitarian assistance"],"employment":["အလုပ်အကိုင်နှင့် အသက်မွေးဝမ်းကျောင်း","Employment & livelihoods"],"sports":["အားကစား","Sports"],"culture":["ယဉ်ကျေးမှု","Culture"],"youth":["လူငယ်ရေးရာ","Youth"],"family":["မိသားစုနှင့် ကလေးများ","Families & children"],"volunteer":["စေတနာ့ဝန်ထမ်း","Volunteering"],"fundraising":["ရန်ပုံငွေရှာဖွေရေး","Fundraising"],"emergency":["အရေးပေါ်ထုတ်ပြန်ချက်","Emergency announcement"],"training":["သင်တန်းနှင့် အလုပ်ရုံဆွေးနွေးပွဲ","Training & workshops"]});
+const CATEGORIES=Object.freeze(Object.keys(CATEGORY_LABELS));
 function config(raw){
  if(!raw||typeof raw.url!=='string'||typeof raw.publishableKey!=='string')return null;
  let u;try{u=new URL(raw.url)}catch{return null}
@@ -47,5 +48,5 @@ async function imageFile(file){
  if(!((file.type==='image/jpeg'&&jpg)||(file.type==='image/png'&&png)||(file.type==='image/webp'&&webp)))throw Error('Image format not recognised.');
  return file;
 }
-const exports={CATEGORIES,config,safeLink,payload,imagePath,api,imageFile};if(typeof module==='object'&&module.exports)module.exports=exports;else root.DCM_NEWS=Object.freeze(exports)
+const exports={CATEGORIES,CATEGORY_LABELS,config,safeLink,payload,imagePath,api,imageFile};if(typeof module==='object'&&module.exports)module.exports=exports;else root.DCM_NEWS=Object.freeze(exports)
 })(typeof window!=='undefined'?window:globalThis);

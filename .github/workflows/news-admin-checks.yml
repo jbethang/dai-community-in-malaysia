@@ -1,10 +1,14 @@
 name: Public news admin security checks
 on:
   push:
-    branches: [main]
+    branches: [main, news-ui-preview]
     paths:
       - 'news-*.js'
       - 'news-admin.html'
+      - 'index.html'
+      - 'app.js'
+      - 'styles.css'
+      - 'supabase/categories-migration.sql'
       - 'supabase/schema.sql'
       - 'tests/**'
       - '.github/workflows/news-admin-checks.yml'
@@ -46,6 +50,7 @@ jobs:
       - run: |
           psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f tests/auth-fixture.sql
           psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f supabase/schema.sql
+          psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f supabase/categories-migration.sql
           psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f tests/rls.sql
   browser:
     runs-on: ubuntu-latest
@@ -59,3 +64,4 @@ jobs:
       - run: |
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/news-http.log 2>&1 &
           node tests/browser-news.cjs
+          node tests/browser-public.cjs

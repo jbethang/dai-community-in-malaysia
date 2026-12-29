@@ -33,3 +33,6 @@ The owner configured the dedicated managed project on 29 December 2026. Live API
 - Non-admin accounts can only read approved published posts; they cannot publish, update, upload or grant permissions. No anonymous writes. No public membership or admin records.
 - Public comments and registration are intentionally not provided.
 - For production, configure secure email delivery, MFA where appropriate, rate limits and provider alerts, backups and a responsible account owner. The free tier is suitable for testing but may pause; set operational expectations before relying on it.
+
+## Public site categories
+The updated site offers 20 bilingual categories. Owners of an existing database must apply [categories-migration.sql](supabase/categories-migration.sql) in SQL Editor before publishing any of the newly added categories. This changes only the category constraint and does not delete existing posts. Selecting Important announcement or Emergency announcement places the approved item in the homepage notice board.

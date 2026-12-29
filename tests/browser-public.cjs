@@ -1,0 +1,27 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict');
+(async()=>{const browser=await chromium.launch({headless:true});try{
+for(const width of [390,820,1440]){
+ const p=await browser.newPage({viewport:{width,height:960},reducedMotion:'reduce'});const errors=[];p.on('pageerror',e=>errors.push(e.message));
+ await p.route('https://lobsoztiixidqclyhith.supabase.co/**',async r=>{
+ const req=r.request(),headers={'access-control-allow-origin':'*','access-control-allow-headers':'apikey,authorization,content-type,prefer','access-control-allow-methods':'GET,OPTIONS','content-type':'application/json'};
+ if(req.method()==='OPTIONS')return r.fulfill({status:204,headers});
+ return r.fulfill({headers,json:[
+ {id:'11111111-1111-4111-a111-111111111111',date:'2026-12-29',category:'announcement',title:'နမူနာ ထုတ်ပြန်ချက်',summary:'စမ်းသပ်ချက်',title_en:'Synthetic important announcement',summary_en:'Synthetic test only',image_path:'',link:'',location:''},
+ {id:'22222222-2222-4222-a222-222222222222',date:'2026-12-29',category:'sports',title:'နမူနာ အားကစား',summary:'စမ်းသပ်ချက်',title_en:'Synthetic sports post',summary_en:'Synthetic test only',image_path:'',link:'',location:''}
+ ]});
+ });
+ await p.goto('http://127.0.0.1:8765/');
+ await p.locator('#importantFeed article').waitFor({state:'visible'});assert.equal(await p.locator('#importantFeed article').count(),1);
+ assert.equal(await p.locator('#activityCategory option').count(),21);
+ assert.equal(await p.locator('#activityFeed article').count(),2);
+ await p.locator('#settingsButton').click();await p.locator('#settingsLanguage').selectOption('en');await p.locator('#settingsText').selectOption('extra');
+ assert.equal(await p.locator('#importantHeading').textContent(),'Important announcements');assert.equal(await p.locator('html').getAttribute('data-text-size'),'extra');
+ await p.locator('#activityCategory').selectOption('sports');assert.equal(await p.locator('#activityFeed article').count(),1);assert.match(await p.locator('#activityFeed').textContent(),/Synthetic sports post/);
+ assert.match(await p.locator('#importantFeed').textContent(),/Synthetic important announcement/);
+ await p.locator('#settingsReset').click();assert.equal(await p.locator('html').getAttribute('data-text-size'),'normal');
+ assert.ok(await p.locator('.unity-art img').evaluate(img=>img.complete&&img.naturalWidth===925));
+ assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'horizontal overflow at '+width);
+ assert.deepEqual(errors,[]);console.log('Public browser checks passed at '+width+'px');await p.close()
+}
+const p=await browser.newPage();await p.goto('http://127.0.0.1:8765/news-admin.html');assert.equal(await p.locator('#post-form [name=category] option').count(),20);await p.close();
+}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
