@@ -15,7 +15,7 @@ for(const width of [390,820,1440]){
  assert.equal(await p.locator('#activityCategory option').count(),21);
  assert.equal(await p.locator('#activityFeed article').count(),2);
  await p.locator('#settingsButton').click();await p.locator('#settingsLanguage').selectOption('en');await p.locator('#settingsText').selectOption('extra');
- assert.equal(await p.locator('#importantHeading').textContent(),'Important announcements');assert.equal(await p.locator('html').getAttribute('data-text-size'),'extra');
+ assert.equal(await p.locator('#importantHeading').textContent(),'Official & important statements');assert.equal(await p.locator('html').getAttribute('data-text-size'),'extra');
  await p.locator('#activityCategory').selectOption('sports');assert.equal(await p.locator('#activityFeed article').count(),1);assert.match(await p.locator('#activityFeed').textContent(),/Synthetic sports post/);
  assert.match(await p.locator('#importantFeed').textContent(),/Synthetic important announcement/);
  await p.locator('#settingsReset').click();assert.equal(await p.locator('html').getAttribute('data-text-size'),'normal');
