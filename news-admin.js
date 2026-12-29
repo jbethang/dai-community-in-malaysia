@@ -15,11 +15,18 @@ function installSession(s){if(!s||!s.access_token||!s.user?.email||!Number.isFin
 function malaysiaDate(){const d=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kuala_Lumpur',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),v=Object.fromEntries(d.map(p=>[p.type,p.value]));return v.year+'-'+v.month+'-'+v.day}
 function newPost(){$('post-form').reset();editing=null;editingGallery=[];renderEditGallery();$('post-form').elements.date.value=malaysiaDate();$('compose-heading').textContent='အသစ်တင်ရန် / New post';$('current-photo').textContent='';}
 async function publicPhoto(file){
- await DCM_NEWS.imageFile(file);const bitmap=await createImageBitmap(file);try{
-  if(bitmap.width<1||bitmap.height<1||bitmap.width*bitmap.height>24000000)throw Error('Image dimensions exceed the public photo limit.');
-  const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));const ctx=canvas.getContext('2d',{alpha:false});ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+ if(!file||file.size<12||file.size>12582912)throw Error('Choose a JPG, PNG or WebP photo up to 12 MB.');
+ const h=new Uint8Array(await file.slice(0,12).arrayBuffer()),jpg=h[0]===255&&h[1]===216&&h[2]===255,png=[137,80,78,71,13,10,26,10].every((v,i)=>h[i]===v),webp=String.fromCharCode(...h.slice(0,4))==='RIFF'&&String.fromCharCode(...h.slice(8,12))==='WEBP';
+ if(!jpg&&!png&&!webp)throw Error('Photo format must be JPG, PNG or WebP.');
+ const blob=new Blob([file],{type:jpg?'image/jpeg':png?'image/png':'image/webp'});let bitmap=null,url=null;
+ try{
+  if(typeof createImageBitmap==='function'){try{bitmap=await createImageBitmap(blob)}catch{}}
+  if(!bitmap){url=URL.createObjectURL(blob);bitmap=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error('Photo could not be opened.'));im.src=url})}
+  const w=bitmap.naturalWidth||bitmap.width,h=bitmap.naturalHeight||bitmap.height;
+  if(!w||!h||w*h>48000000)throw Error('Image dimensions exceed the public photo limit.');
+  const scale=Math.min(1,1600/Math.max(w,h));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));const ctx=canvas.getContext('2d',{alpha:false});ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
   const clean=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.83));if(!clean||clean.type!=='image/jpeg'||clean.size>2097152)throw Error('Could not prepare a safe-size photo.');return clean;
- }finally{bitmap.close()}
+ }finally{if(bitmap&&typeof bitmap.close==='function')bitmap.close();if(url)URL.revokeObjectURL(url)}
 }
 function make(tag,text){const n=document.createElement(tag);n.textContent=text;return n}
 function renderEditGallery(){const target=$('editGallery');target.replaceChildren();for(const path of editingGallery){const url=backend.publicImage(path);if(!url)continue;const box=make('div','');box.className='edit-gallery-item';const im=document.createElement('img');im.src=url;im.alt='Current public photo';const remove=make('button','Remove from post');remove.type='button';remove.onclick=()=>{editingGallery=editingGallery.filter(p=>p!==path);renderEditGallery();$('current-photo').textContent='Photo removed from the draft. Save to apply the change.'};box.append(im,remove);target.append(box)}}
