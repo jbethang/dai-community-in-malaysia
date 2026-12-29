@@ -19,7 +19,7 @@
 ## အသုံးပြုပုံ / Using the News Admin
 
 1. Open News Admin. Sign in with your own authorised email and password (GitHub account not needed).
-2. Enter the date, category, Myanmar title and news text. Add English text if available. Add an approved public photo or link if needed. Only JPEG, PNG, WebP (up to 2 MB); images uploaded here are immediately publicly addressable, so do not upload drafts or private photos.
+2. Enter the date, category, Myanmar title and news text. Add English text if available. Add an approved public photo or link if needed. Only JPEG, PNG, WebP (up to 2 MB); the admin page re-encodes photos as JPEG at up to 1600px to omit original image metadata; do not upload images using raw API calls. Images uploaded here are immediately publicly addressable, so do not upload drafts or private photos.
 3. Tick the explicit public-release confirmation and press Publish post. The public home page reads the approved feed automatically. No DNS change or GitHub commit is needed for each new post.
 4. Existing posts can be edited and unpublished. Hiding a post does not delete old image URLs or copies others have saved. Contact the owner for public image removal when necessary.
 5. In Account settings, enter your current password and new email and/or new password. Email changes need confirmation. Sign out when finished; tokens are held in memory, not saved in browser storage.
