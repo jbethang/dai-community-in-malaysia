@@ -1,5 +1,7 @@
 'use strict';
 const pairs=[
+ ['အမှုဆောင်အတွင်းရေးမှူး','Executive Secretary'],['အမှုဆောင်ဥက္ကဋ္ဌ','Executive Chairwoman'],['ရုံးချိန်','Office hours'],['တနင်္လာနေ့မှ စနေနေ့ (နံနက် ၁၀ နာရီမှ ညနေ ၅ နာရီ)','Monday to Saturday (10:00 AM – 5:00 PM)'],['ရုံးချိန်ပြင်ပတွင် မေးမြန်းလိုသည်များကို စာတိုပေးပို့နိုင်ပါသည်။','Outside office hours, you may send a message for inquiries.'],
+
  ['ရုံးသို့ ဆက်သွယ်ရန်','Contact us'],['ရုံးလိပ်စာနှင့် တရားဝင်ဆက်သွယ်ရေး လမ်းကြောင်းများ။','Office address and official contact channels.'],['ရုံးလိပ်စာ','Office address'],['ရုံးဖုန်း','Office phone'],['ရုံးအီးမေးလ်','Office email'],['တရားဝင် Facebook Page','Official Facebook Page'],['Facebook Page သို့ သွားရန်','Visit Facebook Page'],['ကိုယ်ရေးအချက်အလက်နှင့် လျှောက်လွှာများကို အများပြည်သူထံ မမျှဝေဘဲ သီးသန့်လျှောက်လွှာစနစ်ကို အသုံးပြုပါ။','For private information and applications, use the private request form instead of sharing them publicly.'],
 
  ['မီနူး','Menu'],['ပင်မစာမျက်နှာ','Home'],['ကျွန်ုပ်တို့အကြောင်း','Who we are'],['ကျွန်ုပ်တို့၏ လုပ်ငန်းများ','What we do'],['ရုံး၏ အရေးကြီးထုတ်ပြန်ချက်များ','Official & important statements'],['အသင်းဝင် ဝန်ဆောင်မှုများ','Community services'],['အရင်းအမြစ်များ','Resources'],['Admin သို့ သီးသန့်ဆက်သွယ်ရန်','Contact admin privately'],['Website ဆက်တင်များ','Website settings'],
