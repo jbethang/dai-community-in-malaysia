@@ -1,3 +1,2 @@
-// Publishable key only. Never put a service_role, secret key, password or JWT here.
-// Leave empty until the owner has created the dedicated public-news project and RLS is tested.
-window.DCM_NEWS_CONFIG = Object.freeze({url:"",publishableKey:""});
+// Browser-safe Supabase publishable key; no password or secret key.
+window.DCM_NEWS_CONFIG = Object.freeze({"url":"https://lobsoztiixidqclyhith.supabase.co","publishableKey":"sb_publishable_rJxpAMMyWzZTB5pkaxlc9A_TZHZZJTU"});

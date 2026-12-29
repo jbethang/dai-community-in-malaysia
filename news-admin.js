@@ -1,4 +1,6 @@
 'use strict';
+// Email-confirmation redirects may contain session tokens. Never retain them in history or storage.
+if(location.hash&&/(?:^#|[&])(?:access_token|refresh_token|error|error_description|type)=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);
 const $=id=>document.getElementById(id);
 const status=msg=>{$('status').textContent=msg};
 const c=DCM_NEWS.config(window.DCM_NEWS_CONFIG);let backend=c?DCM_NEWS.api(c):null,session=null,entries=[],editing=null;

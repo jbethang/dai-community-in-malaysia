@@ -4,10 +4,12 @@ const assert=require('node:assert/strict');
  const browser=await chromium.launch({headless:true});
  try{
  const p=await browser.newPage({viewport:{width:390,height:844}});
+ await p.route('**/news-config.js',r=>r.fulfill({contentType:'application/javascript',body:'window.DCM_NEWS_CONFIG={url:"",publishableKey:""};'}));
  await p.goto('http://127.0.0.1:8765/news-admin.html');
  await p.locator('#setup').waitFor({state:'visible'});assert.equal(await p.locator('#login').isVisible(),false);
  // This second page uses a mock API only; no production account or public data.
  const page=await browser.newPage({viewport:{width:390,height:844}});
+ await page.route('http://127.0.0.1:8765/news-admin.html',async r=>{const response=await r.fetch();return r.fulfill({response,body:(await response.text()).replaceAll('https://lobsoztiixidqclyhith.supabase.co','https://dcm-test.supabase.co')})});
  let rows=[], editor=false, loginCount=0, passwordChanged=false;
  await page.route('**/news-config.js',r=>r.fulfill({contentType:'application/javascript',body:'window.DCM_NEWS_CONFIG={url:"https://dcm-test.supabase.co",publishableKey:"sb_publishable_testfixture123456789012345"};'}));
  await page.route('https://dcm-test.supabase.co/**',async r=>{

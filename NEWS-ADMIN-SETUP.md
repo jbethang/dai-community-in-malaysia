@@ -26,7 +26,7 @@
 6. The owner controls which accounts may publish; the audit table records publication operations privately. Never grant ordinary editors access to the provider dashboard or private office.
 
 ## Deployment status
-The website and backend schema are deployment-ready code; the live managed project must be connected and RLS/Auth verified before real login and publishing work. An unconfigured site deliberately disables sign-in and continues serving approved static public activities. No default passwords, dummy logins or local-only fake publishing.
+The owner configured the dedicated managed project on 29 December 2026. Live API checks confirmed the public feed, anon write/RPC denial, private schema denial, disabled signups and email confirmation. The owner still needs to test actual admin sign-in and approved publication. No default passwords, dummy logins or local-only fake publishing.
 
 ## Security and privacy
 - Supabase Auth is the password authority; the frontend never stores a permanent credential. User sessions expire. Backend RLS applies independently of the UI.
