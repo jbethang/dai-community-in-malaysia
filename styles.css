@@ -54,3 +54,11 @@ html[data-text-size="large"]{font-size:18px}html[data-text-size="extra"]{font-si
 .drawer-footer small{display:block;color:#c6dfd3;font-size:.72rem;letter-spacing:.08em;margin-top:5px}
 @media(max-width:620px){.has-site-menu .top{gap:8px;align-items:center}.has-site-menu .top .brand{min-width:0}.has-site-menu .menu-toggle{order:1;padding:8px 10px}.has-site-menu .top-tools{order:2;justify-content:space-between;width:100%}.menu-toggle span:last-child{font-size:.82rem}.drawer-head{padding-top:max(22px,env(safe-area-inset-top))}}
 @media(prefers-reduced-motion:reduce){.site-menu[open]{animation:none}.drawer-nav summary::after{transition:none}}
+
+.office-contact{scroll-margin-top:90px}
+.contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.contact-card{padding:19px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);min-width:0;overflow-wrap:anywhere}
+.contact-icon{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--accent);color:var(--green);font-weight:800;font-size:1.32rem}
+.contact-card h3{font-size:1.05rem;margin:9px 0;color:var(--green)}.contact-card address{font-style:normal}.contact-card p{margin:4px 0 10px;color:var(--muted)}
+.contact-card>a:not(.btn){font-weight:650}.contact-note{color:var(--muted);font-size:.9rem;margin:14px 0 0}
+@media(max-width:620px){.contact-grid{grid-template-columns:1fr}.office-contact{scroll-margin-top:12px}}
