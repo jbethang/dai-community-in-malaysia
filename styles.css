@@ -62,3 +62,7 @@ html[data-text-size="large"]{font-size:18px}html[data-text-size="extra"]{font-si
 .contact-card h3{font-size:1.05rem;margin:9px 0;color:var(--green)}.contact-card address{font-style:normal}.contact-card p{margin:4px 0 10px;color:var(--muted)}
 .contact-card>a:not(.btn){font-weight:650}.contact-note{color:var(--muted);font-size:.9rem;margin:14px 0 0}
 @media(max-width:620px){.contact-grid{grid-template-columns:1fr}.office-contact{scroll-margin-top:12px}}
+
+.copyright-line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;width:100%;border-top:1px solid var(--line);padding-top:14px;margin-top:6px;font-size:.84rem;color:var(--muted);font-weight:600}
+.copyright-line a{text-decoration:none}.copyright-line a:hover{text-decoration:underline}
+@media(max-width:620px){.copyright-line{justify-content:flex-start;gap:14px;line-height:1.6}}

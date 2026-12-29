@@ -1,5 +1,6 @@
 'use strict';
 const pairs=[
+ ['All rights reserved.','All rights reserved.'],
  ['အမှုဆောင်အတွင်းရေးမှူး','Executive Secretary'],['အမှုဆောင်ဥက္ကဋ္ဌ','Executive Chairwoman'],['ရုံးချိန်','Office hours'],['တနင်္လာနေ့မှ စနေနေ့ (နံနက် ၁၀ နာရီမှ ညနေ ၅ နာရီ)','Monday to Saturday (10:00 AM – 5:00 PM)'],['ရုံးချိန်ပြင်ပတွင် မေးမြန်းလိုသည်များကို စာတိုပေးပို့နိုင်ပါသည်။','Outside office hours, you may send a message for inquiries.'],
 
  ['ရုံးသို့ ဆက်သွယ်ရန်','Contact us'],['ရုံးလိပ်စာနှင့် တရားဝင်ဆက်သွယ်ရေး လမ်းကြောင်းများ။','Office address and official contact channels.'],['ရုံးလိပ်စာ','Office address'],['ရုံးဖုန်း','Office phone'],['ရုံးအီးမေးလ်','Office email'],['တရားဝင် Facebook Page','Official Facebook Page'],['Facebook Page သို့ သွားရန်','Visit Facebook Page'],['ကိုယ်ရေးအချက်အလက်နှင့် လျှောက်လွှာများကို အများပြည်သူထံ မမျှဝေဘဲ သီးသန့်လျှောက်လွှာစနစ်ကို အသုံးပြုပါ။','For private information and applications, use the private request form instead of sharing them publicly.'],
@@ -83,3 +84,4 @@ async function loadActivities(){
  activities=[...(b.status==='fulfilled'?b.value:[]),...(a.status==='fulfilled'?a.value:[])].filter(a=>a&&typeof a.title==='string'&&typeof a.summary==='string'&&/^\d{4}-\d\d-\d\d$/.test(a.date)&&Object.hasOwn(categories,a.category)).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,200);loaded=true;renderActivities();
 }
 loadActivities();
+const yearLabel=document.getElementById('copyrightYear');if(yearLabel)yearLabel.textContent=String(new Date().getFullYear());
