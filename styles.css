@@ -76,3 +76,7 @@ html[data-text-size="large"]{font-size:18px}html[data-text-size="extra"]{font-si
 /* Responsive contact layout: phone 1, tablet 2, desktop 3 columns. */
 @media(min-width:1050px){.contact-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.contact-card{padding:22px}}
 @media(max-width:360px){.has-site-menu .top .brand span{min-width:0;overflow-wrap:anywhere}.has-site-menu .top .brand{gap:7px}.has-site-menu .menu-toggle{padding:8px;gap:5px}.has-site-menu .top .brand strong{font-size:.88rem}.has-site-menu .top .brand .brand-slogan{font-size:.68rem}.drawer-head{padding-inline:15px}.drawer-nav{padding-inline:12px}}
+
+.membership-guide{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:18px 20px;margin-top:16px;box-shadow:var(--shadow)}
+.membership-guide h3{font-size:1.1rem;color:var(--green);margin:8px 0 10px}.membership-guide ol{padding-left:1.45rem;margin:0 0 18px}.membership-guide li{padding:4px 0}
+.membership-guide details{border-top:1px solid var(--line);padding:10px 0}.membership-guide summary{font-weight:700;cursor:pointer}.membership-guide details p{margin:8px 0 0;color:var(--muted)}
