@@ -108,3 +108,15 @@ async function loadActivities(){
 }
 loadActivities();
 const yearLabel=document.getElementById('copyrightYear');if(yearLabel)yearLabel.textContent=String(new Date().getFullYear());
+
+/* Homepage appearance stays on this device; no account or backend changes. */
+(() => {
+ const button=document.getElementById('themeButton');if(!button)return;
+ const key='dcm-public-theme';let dark=false;
+ try{const saved=localStorage.getItem(key);dark=saved==='dark'||(saved===null&&matchMedia('(prefers-color-scheme: dark)').matches)}catch{}
+ const sync=()=>{document.body.dataset.theme=dark?'dark':'light';button.setAttribute('aria-pressed',String(dark));button.setAttribute('aria-label',document.documentElement.lang==='en'?'Dark mode':'ညဘက်အရောင်စနစ်');button.title=document.documentElement.lang==='en'?(dark?'Switch to light mode':'Switch to dark mode'):(dark?'အလင်းရောင်စနစ်':'ညဘက်အရောင်စနစ်');};
+ button.hidden=false;sync();
+ button.addEventListener('click',()=>{dark=!dark;sync();try{localStorage.setItem(key,dark?'dark':'light')}catch{}});
+ new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ document.getElementById('settingsReset').addEventListener('click',()=>{dark=false;sync();try{localStorage.removeItem(key)}catch{}});
+})();
