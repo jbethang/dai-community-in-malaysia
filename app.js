@@ -43,8 +43,6 @@ const pairs=[
  ['ကိုယ်ရေးအချက်အလက် လုံခြုံမှု','Your privacy'],
  ['ဤ public website သည် အဖွဲ့ဝင်များ၏ အမည်စာရင်း၊ နေရပ်လိပ်စာ၊ တရားဝင်မှတ်ပုံတင်အမှတ်၊ စာရွက်စာတမ်း၊ ကတ်စာရင်း၊ ရုံးတွင်းမှတ်တမ်းများကို သိမ်းဆည်းခြင်း၊ ဖော်ပြခြင်း မပြုပါ။','This public website does not collect or display member lists, addresses, official identification numbers, documents, card registers or internal office records.'],
  ['ဆက်သွယ်ရေးအတွက် မိမိယုံကြည်သည့် ခွင့်ပြုထားသော ရုံးတာဝန်ရှိသူမှတစ်ဆင့် ဆောင်ရွက်ပါ။ ကိုယ်ရေးအချက်အလက်များကို public comments သို့မဟုတ် မယုံကြည်ရသော link များတွင် မတင်ပါနှင့်။','Contact a trusted authorised office official. Do not share sensitive personal information in public comments or through untrusted links.'],
- ['သီးသန့် ရုံးသုံးစနစ်','Private Office Portal'],
- ['Admin များကိုသာ ရုံးမှတ်တမ်းများ စီမံခွင့်ပေးထားပါသည်။ ခွင့်ပြုထားသည့် ဥက္ကဋ္ဌ၊ အတွင်းရေးမှူးနှင့် ရုံးတာဝန်ရှိသူများက ဖတ်ရှုခွင့်သာ ရရှိနိုင်သည်။ သီးသန့်ရုံးသုံးစနစ်ကို ဤ public website တွင် မဖော်ပြထားပါ။','Administrator accounts manage office records. Approved chairperson, secretary and office-leader accounts can read authorised records only. The separate private system is not publicly hosted here.'],
  ['အများပြည်သူအတွက် အချက်အလက် · ဤ website သည် ကိုယ်ရေးအချက်အလက် မစုဆောင်းပါ · ဖော်ပြထားသော အဖွဲ့အစည်းများက ထောက်ခံပေးသည်ဟု မဆိုလိုပါ။','Public information · No personal data collected by this website · No affiliation with listed service providers is implied.']
 ];
 const dict=new Map();for(const p of pairs){dict.set(p[0],p);dict.set(p[1],p)}
