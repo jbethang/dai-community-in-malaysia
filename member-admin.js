@@ -2,6 +2,7 @@
 const config=DCM_NEWS.config(window.DCM_NEWS_CONFIG),auth=config&&DCM_NEWS.api(config),api=config&&DCM_MEMBER.api(config);
 const signin=document.getElementById('signin'),form=document.getElementById('review-login'),inbox=document.getElementById('inbox'),list=document.getElementById('requests'),detail=document.getElementById('detail'),feedback=document.getElementById('feedback'),signout=document.getElementById('signout');
 let token=null,photoURL=null,generation=0,records=[];
+const shortcuts=[...document.querySelectorAll('[data-inbox-kind]')],memberUpdated=document.getElementById('memberUpdated');
 const kindFilter=document.getElementById('kind-filter'),statusFilter=document.getElementById('status-filter'),searchInput=document.getElementById('inbox-search'),dateFilter=document.getElementById('inbox-date'),orderFilter=document.getElementById('inbox-order'),stats=document.getElementById('inbox-stats');
 const kindLabels={new:'New card / ကတ်အသစ်',renewal:'Renewal / သက်တမ်းတိုး',contact:'Message / ဆက်သွယ်စာ'};
 const statusLabels={received:'received / အသစ်ရောက်',reviewing:'reviewing / စစ်ဆေးဆဲ',contacted:'contacted / ဆက်သွယ်ပြီး',closed:'closed / ပိတ်ပြီး'};
@@ -9,24 +10,25 @@ function malaysiaDay(value){const d=new Date(value);if(!Number.isFinite(d.getTim
 function malaysiaTime(value){const d=new Date(value);return Number.isFinite(d.getTime())?new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kuala_Lumpur',dateStyle:'medium',timeStyle:'medium'}).format(d)+' MYT (UTC+8)':'—'}
 const node=(tag,text)=>{const el=document.createElement(tag);if(text!=null)el.textContent=text;return el};
 function clearDetail(){if(photoURL){URL.revokeObjectURL(photoURL);photoURL=null}detail.replaceChildren();detail.hidden=true}
-function lock(){generation++;token=null;records=[];stats.replaceChildren();kindFilter.value='all';statusFilter.value='all';searchInput.value='';dateFilter.value='';orderFilter.value='newest';clearDetail();list.replaceChildren();inbox.hidden=true;signin.hidden=false;signout.hidden=true;form.reset()}
+function lock(){generation++;token=null;records=[];stats.replaceChildren();memberUpdated.textContent='';kindFilter.value='all';statusFilter.value='all';searchInput.value='';dateFilter.value='';orderFilter.value='newest';clearDetail();list.replaceChildren();inbox.hidden=true;signin.hidden=false;signout.hidden=true;form.reset()}
 function err(){lock();feedback.textContent='Access unavailable. Sign in again with an authorized reviewer account.'}
 function renderInbox(){
- if(!token)return;list.replaceChildren();stats.replaceChildren();
+ if(!token)return;for(const button of shortcuts){const selected=button.dataset.inboxKind===kindFilter.value&&button.dataset.inboxStatus===statusFilter.value;button.setAttribute('aria-pressed',String(selected))}list.replaceChildren();stats.replaceChildren();
  for(const item of [['All requests',records.length],...['received','reviewing','contacted','closed'].map(k=>[statusLabels[k],records.filter(r=>r.status===k).length])]){const card=node('div');card.className='inbox-stat';card.append(node('strong',String(item[1])),node('small',item[0]));stats.append(card)}
  const query=searchInput.value.trim().toLowerCase(),rows=records.filter(r=>(kindFilter.value==='all'||r.kind===kindFilter.value)&&(statusFilter.value==='all'||r.status===statusFilter.value)&&(!dateFilter.value||malaysiaDay(r.created_at)===dateFilter.value)&&(!query||String(r.full_name).toLowerCase().includes(query)||String(r.id).toLowerCase().includes(query))).sort((a,b)=>orderFilter.value==='oldest'?new Date(a.created_at)-new Date(b.created_at):new Date(b.created_at)-new Date(a.created_at));
  for(const r of rows){const card=node('article');card.className='member-card';const badge=node('span',statusLabels[r.status]||r.status);badge.className='inbox-badge '+(r.status==='received'?'received':'');card.append(node('h3',r.full_name),badge,node('p',kindLabels[r.kind]||r.kind),node('p',malaysiaTime(r.created_at)));const button=node('button','Open private request');button.type='button';button.addEventListener('click',()=>openRequest(r.id));card.append(button);list.append(card)}
  if(!rows.length)list.append(node('p',records.length?'No matching requests.':'No requests received.'));
 }
 async function refresh(){
- const t=token,g=++generation;clearDetail();records=[];list.replaceChildren();stats.replaceChildren();
+ const t=token,g=++generation;clearDetail();records=[];list.replaceChildren();stats.replaceChildren();memberUpdated.textContent='Refreshing requests…';
  try{
  if(!t||await api.canReview(t)!==true)throw Error();
  const rows=await api.inbox(t);if(t!==token||g!==generation)return;
  if(!Array.isArray(rows))throw Error();
- records=rows;renderInbox();
+ records=rows;memberUpdated.textContent='Last refreshed: '+malaysiaTime(new Date());renderInbox();
  }catch{if(g===generation)err()}
 }
+for(const button of shortcuts)button.addEventListener('click',()=>{if(!token)return;kindFilter.value=button.dataset.inboxKind;statusFilter.value=button.dataset.inboxStatus;searchInput.value='';dateFilter.value='';orderFilter.value='newest';renderInbox();document.getElementById('requestListPanel').scrollIntoView({block:'start'})});
 kindFilter.addEventListener('change',renderInbox);statusFilter.addEventListener('change',renderInbox);searchInput.addEventListener('input',renderInbox);dateFilter.addEventListener('change',renderInbox);orderFilter.addEventListener('change',renderInbox);
 async function openRequest(id){
  const t=token,g=++generation;clearDetail();
