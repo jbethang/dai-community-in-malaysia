@@ -3,6 +3,16 @@
  const menu=document.getElementById('siteMenu'),trigger=document.getElementById('menuButton'),close=document.getElementById('menuClose'),settings=document.getElementById('drawerSettings');
  if(!menu||!trigger||typeof menu.showModal!=='function')return;
  document.documentElement.classList.add('has-site-menu');trigger.hidden=false;
+ const more=document.getElementById('moreButton'),popover=document.getElementById('moreMenu'),settingsButton=document.getElementById('settingsButton');
+ if(more&&popover&&settingsButton){
+  more.hidden=false;popover.hidden=true;
+  function closeMore(focus=false){popover.hidden=true;more.setAttribute('aria-expanded','false');if(focus)more.focus({preventScroll:true})}
+  more.addEventListener('click',()=>{if(!popover.hidden){closeMore(true);return}popover.hidden=false;more.setAttribute('aria-expanded','true');settingsButton.focus()});
+  settingsButton.addEventListener('click',()=>{closeMore();if(!document.getElementById('settingsPanel').hidden){const heading=document.getElementById('settingsHeading');heading.tabIndex=-1;heading.focus({preventScroll:true})}else more.focus({preventScroll:true})});
+  document.addEventListener('pointerdown',e=>{if(!popover.hidden&&!e.target.closest('.more-controls'))closeMore()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!popover.hidden){e.preventDefault();closeMore(true)}});
+  trigger.addEventListener('click',()=>closeMore());
+ }
  function syncClosed(){if(menu.open)return;trigger.setAttribute('aria-expanded','false');document.body.classList.remove('drawer-open');trigger.focus({preventScroll:true})}
  function hide(){if(menu.open)menu.close();syncClosed()}
  trigger.addEventListener('click',()=>{

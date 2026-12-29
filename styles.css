@@ -66,3 +66,9 @@ html[data-text-size="large"]{font-size:18px}html[data-text-size="extra"]{font-si
 .copyright-line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;width:100%;border-top:1px solid var(--line);padding-top:14px;margin-top:6px;font-size:.84rem;color:var(--muted);font-weight:600}
 .copyright-line a{text-decoration:none}.copyright-line a:hover{text-decoration:underline}
 @media(max-width:620px){.copyright-line{justify-content:flex-start;gap:14px;line-height:1.6}}
+
+.more-controls{position:relative;flex:none}
+.more-toggle{width:45px;height:44px;display:grid;place-items:center;border:1px solid #b9d3c4;border-radius:12px;background:var(--surface);color:var(--green);font-size:1.8rem;font-weight:800;line-height:1;cursor:pointer}
+.has-site-menu .more-menu{position:absolute;top:calc(100% + 7px);right:0;z-index:6;min-width:172px;padding:7px;background:var(--surface);border:1px solid var(--line);border-radius:13px;box-shadow:0 10px 36px #153f2f26}
+.has-site-menu .more-menu .settings-button{width:100%;justify-content:start;min-height:44px;border:0;white-space:nowrap;text-align:left}
+.more-toggle:focus-visible,.more-menu button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
