@@ -159,3 +159,36 @@ html[data-text-size="large"]{font-size:18px}html[data-text-size="extra"]{font-si
  .banner-actions .btn:hover{transform:translateY(-2px);box-shadow:0 7px 17px #153f2f1c}
 }
 @media(prefers-reduced-motion:reduce){.reveal-in{animation:none}.contact-icon,.ui-icon,.pathway-number,.pathway-arrow,.banner-actions .btn{transition:none}.contact-card:hover .contact-icon,.overview article:hover .ui-icon,.pathway-grid>a:hover .pathway-number,.pathway-grid>a:hover .pathway-arrow,.banner-actions .btn:hover{transform:none}}
+
+/* Community editorial refresh — approved public photos only. */
+.community-banner{position:relative;border:1px solid #cbdcc8;box-shadow:0 15px 42px #153f2f14;overflow:hidden}
+.community-banner::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#145543 0%,#d8bc72 52%,#2d775b 100%)}
+.banner-text .eyebrow{display:inline-flex;align-items:center;gap:8px;color:#28654d}
+.banner-text .eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:#b49443}
+.banner-text h1{letter-spacing:-.035em;font-size:clamp(1.8rem,4vw,3.3rem);line-height:1.18;text-wrap:balance}
+.banner-motto{color:#174e3e}
+.unity-art{box-shadow:0 8px 24px #143e3014;border:1px solid #d4e2d3;border-radius:20px}
+.featured-story[hidden]{display:none!important}
+.featured-story{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:stretch;margin:0 0 22px;background:#fff;border:1px solid #dce7d9;border-radius:23px;overflow:hidden;box-shadow:0 12px 32px #153f2f10}
+.featured-photo{margin:0;position:relative;background:#e7efe5;min-height:240px;overflow:hidden}
+.featured-photo img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center}
+.featured-photo figcaption{position:absolute;inset:auto 12px 12px 12px;width:max-content;max-width:calc(100% - 24px);font-size:.75rem;line-height:1.5;font-weight:750;color:#fff;background:#103e33e8;border:1px solid #ffffff45;border-radius:999px;padding:6px 12px}
+.featured-body{display:flex;gap:11px;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(18px,3.3vw,36px);min-width:0}
+.featured-body .eyebrow{color:#80641f;font-weight:800;letter-spacing:.06em}
+.featured-body h2{margin:0;font-size:clamp(1.13rem,2.6vw,1.65rem);line-height:1.65;color:#124b3a;overflow-wrap:anywhere}
+.featured-meta,.news-card-meta{display:flex;flex-wrap:wrap;gap:7px;align-items:center;color:#566d60;font-size:.78rem;font-weight:650}
+.featured-category{border-radius:999px;background:#eff5e9;color:#214f38;padding:5px 10px;line-height:1.5}
+.featured-summary{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.85;margin:0;color:#526b5e;overflow-wrap:anywhere}
+.featured-body .btn{margin-top:4px}
+.activity-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px;align-items:start}
+.activity-card{padding:18px;gap:11px;border:1px solid #d9e6db;border-radius:21px;box-shadow:0 8px 24px #183e2f0a}
+.activity-card .photo-carousel{order:-1;min-width:0;margin:0 0 3px}
+.activity-card .gallery-slide{overflow:hidden;border-radius:14px;background:#ecf3ec}
+.activity-card .gallery-slide a{display:block;margin:0;width:100%}
+.activity-card .gallery-slide img.news-image{display:block;width:100%;height:clamp(180px,24vw,270px);max-height:none;object-fit:contain;animation:none;border-radius:14px}
+.news-card-meta .tag{margin:0;white-space:normal;background:#e8f3e8;color:#24523d}
+.news-card-meta time{color:#5e7569;font-variant-numeric:tabular-nums}
+.activity-card h3{font-size:1.14rem;line-height:1.6}
+.activity-card .photo-gallery-more{border-top:1px solid #e2ebe1;padding-top:9px}
+@media(max-width:620px){.featured-story{grid-template-columns:minmax(0,1fr);border-radius:18px}.featured-photo{min-height:0;aspect-ratio:16/10}.featured-body{padding:16px;gap:8px}.featured-body .btn{width:100%;justify-content:center}.activity-grid{gap:12px}.activity-card{padding:14px}.activity-card .gallery-slide img.news-image{height:clamp(165px,52vw,235px)}.banner-text h1{font-size:clamp(1.65rem,6.3vw,2.25rem)}}
+@media(hover:hover){.activity-card:hover{border-color:#a9c9b2;box-shadow:0 12px 30px #183e2f14}}

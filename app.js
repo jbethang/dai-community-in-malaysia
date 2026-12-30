@@ -82,11 +82,35 @@ function renderGallery(target,record){
 }
 setInterval(()=>activeSlides.forEach(step=>step()),1000);
 function renderImportant(){const root=document.getElementById('importantFeed'),msg=document.getElementById('importantStatus');root.replaceChildren();const notes=activities.filter(a=>a.category==='announcement'||a.category==='emergency').slice(0,3);msg.hidden=notes.length>0&&!remoteError;msg.textContent=remoteError?translate('လက်ရှိ ထုတ်ပြန်ချက်များ ရယူမရသေးပါ။','Live announcements temporarily unavailable.'):!loaded?(loadError?translate('ထုတ်ပြန်ချက်များ ရယူမရသေးပါ။','Could not load announcements.'):translate('ထုတ်ပြန်ချက်များကို ရယူနေပါသည်။','Loading announcements…')):translate('လက်ရှိ အရေးကြီးထုတ်ပြန်ချက် မရှိသေးပါ။','No important announcements at this time.');for(const a of notes){const card=elem('article',null,'important-card font-'+DCM_NEWS.fontStyle(a.font_style)+(a.category==='emergency'?' emergency':''));card.append(elem('span',translate(...categories[a.category])+' · '+a.date,'tag'),elem('h3',language==='en'?(a.titleEn||a.title):a.title),elem('p',language==='en'?(a.summaryEn||a.summary):a.summary));renderGallery(card,a);if(a.link){try{let u=new URL(a.link);if(u.protocol==='https:'&&!u.username&&!u.password){const link=elem('a',translate('ပိုမိုဖတ်ရှုရန်','More details'),'btn outline');link.href=u.href;link.target='_blank';link.rel='noopener noreferrer';card.append(link)}}catch{}}root.append(card)}}
-function renderActivities(){activeSlides.length=0;renderImportant();const parent=document.getElementById('activityFeed'),status=document.getElementById('activityStatus');parent.replaceChildren();if(!loaded){status.hidden=false;status.textContent=loadError?translate('သတင်းများ ရယူမရသေးပါ။ နောက်မှ ပြန်ကြည့်ပါ။','Could not load activity updates. Please try again later.'):translate('အတည်ပြုထားသော သတင်းများကို ရယူနေပါသည်။','Loading approved activity updates…');return}
+function renderFeaturedStory(){
+ const root=document.getElementById('featuredStory');root.replaceChildren();root.hidden=true;
+ if(!loaded||!remoteAPI)return;
+ // Only use images already present in approved public posts.
+ let story=null,photo=null;
+ for(const candidate of activities){
+  const path=DCM_NEWS.galleryList(candidate).map(p=>remoteAPI.publicImage(p)).find(Boolean);
+  if(path){story=candidate;photo=path;break}
+ }
+ if(!story)return;
+ const figure=elem('figure',null,'featured-photo'),img=elem('img');
+ img.src=photo;img.alt=translate('အများပြည်သူသို့ ထုတ်ပြန်ထားသော လှုပ်ရှားမှုမှတ်တမ်းပုံ','Published community activity photograph');img.width=960;img.height=640;img.decoding='async';img.loading='lazy';
+ figure.append(img);
+ const caption=elem('figcaption',translate('အသိုင်းအဝိုင်း မှတ်တမ်း','Community moments'));figure.append(caption);
+ const body=elem('div',null,'featured-body'),meta=elem('div',null,'featured-meta');
+ meta.append(elem('span',translate(...categories[story.category]),'featured-category'),elem('time',story.date));meta.lastElementChild.dateTime=story.date;
+ const title=elem('h2',language==='en'?(story.titleEn||story.title):story.title);
+ const summary=elem('p',language==='en'?(story.summaryEn||story.summary):story.summary,'featured-summary');
+ const link=elem('a',translate('သတင်းအားလုံး ကြည့်ရန်','Browse all news')+' →','btn primary');link.href='#activities';
+ link.addEventListener('click',event=>{event.preventDefault();filter.value='';document.getElementById('activitySearch').value='';renderActivities();location.hash='activities'});
+ body.append(elem('span',translate('လှုပ်ရှားမှုပုံရိပ်များ','COMMUNITY IN FOCUS'),'eyebrow'),title,meta,summary,link);
+ root.append(figure,body);root.hidden=false;
+ img.addEventListener('error',()=>{if(root.contains(img))root.hidden=true},{once:true});
+}
+function renderActivities(){activeSlides.length=0;renderImportant();renderFeaturedStory();const parent=document.getElementById('activityFeed'),status=document.getElementById('activityStatus');parent.replaceChildren();if(!loaded){status.hidden=false;status.textContent=loadError?translate('သတင်းများ ရယူမရသေးပါ။ နောက်မှ ပြန်ကြည့်ပါ။','Could not load activity updates. Please try again later.'):translate('အတည်ပြုထားသော သတင်းများကို ရယူနေပါသည်။','Loading approved activity updates…');return}
  const q=document.getElementById('activitySearch').value.trim().toLowerCase();const items=activities.filter(a=>(!filter.value||a.category===filter.value)&&(!q||[a.title,a.summary,a.titleEn,a.summaryEn,a.location].join(' ').toLowerCase().includes(q)));
  status.hidden=items.length>0&&!remoteError;status.textContent=remoteError?translate('လက်ရှိ live သတင်းအသစ်များ ရယူမရသေးပါ။ ရှိပြီးသား အများသုံးသတင်းများကို ပြသထားသည်။','Live updates are temporarily unavailable. Showing existing public announcements, if any.'):activities.length?translate('ဤအမျိုးအစားတွင် သတင်းမရှိသေးပါ။','No activities in this category.'):translate('လောလောဆယ် အတည်ပြုပြီး အများပြည်သူထံ ထုတ်ပြန်ထားသော activity သတင်း မရှိသေးပါ။','No community activity announcements have been published yet.');
  for(const a of items){const c=elem('article',null,'activity-card font-'+DCM_NEWS.fontStyle(a.font_style));let d=a.date;try{d=new Intl.DateTimeFormat(language==='en'?'en-GB':'my-MM',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(a.date+'T00:00:00Z'))}catch{}
- c.append(elem('span',translate(...(categories[a.category]||categories.other))+' · '+d,'tag'),elem('h3',language==='en'?(a.titleEn||a.title):a.title),elem('p',language==='en'?(a.summaryEn||a.summary):a.summary));
+ const meta=elem('div',null,'news-card-meta'),date=elem('time',d);date.dateTime=a.date;meta.append(elem('span',translate(...(categories[a.category]||categories.other)),'tag'),date);c.append(meta,elem('h3',language==='en'?(a.titleEn||a.title):a.title),elem('p',language==='en'?(a.summaryEn||a.summary):a.summary));
  if(a.location)c.append(elem('p',a.location,'activity-meta'));if(a.link){try{let u=new URL(a.link);if(u.protocol==='https:'&&!u.username&&!u.password){const link=elem('a',translate('ပိုမိုဖတ်ရှုရန်','More details'),'btn outline');link.href=u.href;link.target='_blank';link.rel='noopener noreferrer';c.append(link)}}catch{}}
  renderGallery(c,a);
  parent.append(c)
