@@ -9,7 +9,7 @@ function api(c,request=fetch){
   return r.json();
  }
  const rpc=(name,data,token)=>call('/rest/v1/rpc/dcm_member_'+name,data,token);
- return {available:()=>rpc('available',{}),submit:p=>rpc('submit',p),canReview:t=>rpc('can_review',{},t),inbox:t=>rpc('inbox',{},t),detail:(t,id)=>rpc('detail',{p_id:id},t),status:(t,id,status)=>rpc('status',{p_id:id,p_status:status},t),remove:(t,id)=>rpc('delete',{p_id:id},t)};
+ return {available:()=>rpc('available',{}),submit:(p,turnstileToken)=>call('/functions/v1/member-intake',{payload:p,turnstileToken}),canReview:t=>rpc('can_review',{},t),inbox:t=>rpc('inbox',{},t),detail:(t,id)=>rpc('detail',{p_id:id},t),status:(t,id,status)=>rpc('status',{p_id:id,p_status:status},t),remove:(t,id)=>rpc('delete',{p_id:id},t)};
 }
 async function jpeg(file){
  if(!file||file.size>12582912||file.size<12)throw Error('Choose a JPG, PNG or WebP photo up to 12 MB.');

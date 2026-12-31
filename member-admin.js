@@ -2,6 +2,7 @@
 const config=DCM_NEWS.config(window.DCM_NEWS_CONFIG),auth=config&&DCM_NEWS.api(config),api=config&&DCM_MEMBER.api(config);
 const signin=document.getElementById('signin'),form=document.getElementById('review-login'),inbox=document.getElementById('inbox'),list=document.getElementById('requests'),detail=document.getElementById('detail'),feedback=document.getElementById('feedback'),signout=document.getElementById('signout');
 let token=null,photoURL=null,generation=0,records=[];
+const idle=DCM_SECURITY.idleLock(()=>{const t=token;lock();feedback.textContent='Session locked. Sign in again.';if(t)auth.logout(t).catch(()=>{})},10);
 const shortcuts=[...document.querySelectorAll('[data-inbox-kind]')],memberUpdated=document.getElementById('memberUpdated');
 const kindFilter=document.getElementById('kind-filter'),statusFilter=document.getElementById('status-filter'),searchInput=document.getElementById('inbox-search'),dateFilter=document.getElementById('inbox-date'),orderFilter=document.getElementById('inbox-order'),stats=document.getElementById('inbox-stats');
 const kindLabels={new:'New card / ကတ်အသစ်',renewal:'Renewal / သက်တမ်းတိုး',contact:'Message / ဆက်သွယ်စာ'};
@@ -10,7 +11,7 @@ function malaysiaDay(value){const d=new Date(value);if(!Number.isFinite(d.getTim
 function malaysiaTime(value){const d=new Date(value);return Number.isFinite(d.getTime())?new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kuala_Lumpur',dateStyle:'medium',timeStyle:'medium'}).format(d)+' MYT (UTC+8)':'—'}
 const node=(tag,text)=>{const el=document.createElement(tag);if(text!=null)el.textContent=text;return el};
 function clearDetail(){if(photoURL){URL.revokeObjectURL(photoURL);photoURL=null}detail.replaceChildren();detail.hidden=true}
-function lock(){generation++;token=null;records=[];stats.replaceChildren();memberUpdated.textContent='';kindFilter.value='all';statusFilter.value='all';searchInput.value='';dateFilter.value='';orderFilter.value='newest';clearDetail();list.replaceChildren();inbox.hidden=true;signin.hidden=false;signout.hidden=true;form.reset()}
+function lock(){idle.stop();generation++;token=null;records=[];stats.replaceChildren();memberUpdated.textContent='';kindFilter.value='all';statusFilter.value='all';searchInput.value='';dateFilter.value='';orderFilter.value='newest';clearDetail();list.replaceChildren();inbox.hidden=true;signin.hidden=false;signout.hidden=true;form.reset()}
 function err(){lock();feedback.textContent='Access unavailable. Sign in again with an authorized reviewer account.'}
 function renderInbox(){
  if(!token)return;for(const button of shortcuts){const selected=button.dataset.inboxKind===kindFilter.value&&button.dataset.inboxStatus===statusFilter.value;button.setAttribute('aria-pressed',String(selected))}list.replaceChildren();stats.replaceChildren();
@@ -47,9 +48,9 @@ async function openRequest(id){
 }
 form.addEventListener('submit',async e=>{
  e.preventDefault();const button=form.querySelector('button');if(button.disabled)return;button.disabled=true;try{
- const session=await auth.login(form.elements.email.value.trim(),form.elements.password.value);form.reset();
+ const initial=await auth.login(form.elements.email.value.trim(),form.elements.password.value);form.reset();const session=await DCM_SECURITY.verify(auth,initial);
  if(!session?.access_token||await api.canReview(session.access_token)!==true)throw Error();
- token=session.access_token;signin.hidden=true;inbox.hidden=false;signout.hidden=false;feedback.textContent='Signed in to private requests.';await refresh();
+ token=session.access_token;idle.start(session.expires_in);signin.hidden=true;inbox.hidden=false;signout.hidden=false;feedback.textContent='Signed in to private requests.';await refresh();
  }catch{err()}finally{button.disabled=false;form.elements.password.value=''}
 });
 document.getElementById('refresh').addEventListener('click',refresh);
