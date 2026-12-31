@@ -15,7 +15,12 @@ do $$begin
  begin perform public.dcm_office_register_trash('00000000-0000-4000-8000-000000000000',1,false);raise exception 'editor office trash allowed';exception when insufficient_privilege then null;end;
 end$$;
 select set_config('request.jwt.claim.sub','33333333-3333-4333-a333-333333333333',false);
-do $$declare rid uuid; item jsonb; m date:=date_trunc('month',current_date)::date;begin
+do $$declare rid uuid; item jsonb; k text; m date:=date_trunc('month',current_date)::date;begin
+ foreach k in array array['annual_meeting','semiannual_meeting','emergency_meeting','incoming_letter','outgoing_letter','meeting_minutes','decision','report','follow_up','appointment','community_activity','other'] loop
+  if not public.dcm_office_register_save_v2(null,null,current_date,k,'','Synthetic category '||k,'normal','','open',null) then raise exception 'new category not saved';end if;
+  if not exists(select 1 from jsonb_array_elements(public.dcm_office_register_list_v2(m,false)->'rows') x where x->>'kind'=k and x->>'subject'='Synthetic category '||k) then raise exception 'new category not listed';end if;
+ end loop;
+ begin perform public.dcm_office_register_save_v2(null,null,current_date,'unknown_kind','','Invalid','normal','','open',null);raise exception 'invalid kind accepted';exception when invalid_parameter_value then null;end;
  if not public.dcm_office_register_save_v2(null,null,current_date,'task','=1+1','Synthetic comprehensive office record','urgent','Office team','open',current_date) then raise exception 'create failed';end if;
  select x into item from jsonb_array_elements(public.dcm_office_register_list_v2(m,false)->'rows') x where x->>'subject'='Synthetic comprehensive office record';
  rid:=(item->>'id')::uuid;

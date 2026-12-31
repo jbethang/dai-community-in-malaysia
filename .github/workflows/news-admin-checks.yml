@@ -22,6 +22,7 @@ on:
       - 'office-operations.js'
       - 'supabase/admin-activity-log.sql'
       - 'supabase/office-records-report.sql'
+      - 'supabase/office-record-types.sql'
       - 'monthly-report.js'
       - 'office-operations.css'
       - 'tests/**'
@@ -84,6 +85,7 @@ jobs:
           psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f supabase/admin-activity-log.sql
           psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f tests/admin-activity-rls.sql
           psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f supabase/office-records-report.sql
+          psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f supabase/office-record-types.sql
           psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f tests/office-records-rls.sql
   browser:
     runs-on: ubuntu-latest

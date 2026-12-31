@@ -30,3 +30,7 @@
  .office-print-col-9{width:9%}.office-print-col-10{width:10%}.office-print-col-11{width:11%}.office-print-col-15{width:15%}.office-print-col-24{width:24%}
  #officePrintRoot>p{font-size:8pt;margin:6pt 0}
 }
+
+/* Bilingual labels wrap without horizontal overflow. */
+#officePanel label,#officePanel button,#officePanel .inbox-stat small{line-height:1.65;overflow-wrap:anywhere} #officePanel select{line-height:1.6} #officePanel .analytics-controls select{min-height:2.8rem} #officePanel .office-priority,#officePanel .office-due{line-height:1.55;max-width:100%} #officePanel .inbox-stat small{white-space:normal}
+@media print{.office-print-table th,.office-print-table td{line-height:1.5}.office-print-summary small{line-height:1.5}}
