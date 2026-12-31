@@ -7,10 +7,51 @@ const c=DCM_NEWS.config(window.DCM_NEWS_CONFIG);let backend=c?DCM_NEWS.api(c):nu
 const panelIds=['dashboardOverview','composePanel','managePanel','letterPanel','analyticsPanel','notificationsPanel','monthlyPanel','rolePanel','officePanel','healthPanel','accountPanel'].filter(id=>$(id));
 function showPanel(id,scroll=true){if(!panelIds.includes(id))return;if(id!=='healthPanel')window.DCM_OFFICE?.closeHealth?.();for(const key of panelIds)$(key).hidden=key!==id;$('inboxShortcut').hidden=id!=='dashboardOverview';for(const link of document.querySelectorAll('.office-nav a[href^="#"]')){if(link.getAttribute('href')==='#'+id)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')}if(id==='letterPanel'&&session)renderLetter();if(id==='analyticsPanel'&&session)loadAnalytics();if(id==='monthlyPanel'&&session)loadMonthly();if(id==='notificationsPanel'&&session)loadNotifications();if(id==='rolePanel'&&session)loadOfficePanel('roles');if(id==='officePanel'&&session)loadOfficePanel('office');if(id==='healthPanel'&&session)loadOfficePanel('health');if(scroll)window.scrollTo({top:0,behavior:'auto'})}
 document.querySelectorAll('#workspace a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1);if(panelIds.includes(id)){e.preventDefault();showPanel(id)}}));
-function showSignedOut(msg){window.DCM_ANALYTICS?.clear();window.DCM_MONTHLY?.clear();window.DCM_OFFICE?.clear();session=null;entries=[];editing=null;editingGallery=[];$('editGallery').replaceChildren();$('workspace').hidden=true;showPanel('dashboardOverview',false);$('logout').hidden=true;$('login').hidden=!backend;$('setup').hidden=!!backend;$('posts').replaceChildren();$('postStats').replaceChildren();$('publicationSummary').replaceChildren();$('publicationSummary').hidden=true;$('recentPosts').replaceChildren();$('categoryAnalytics').replaceChildren();$('dashboardUpdated').textContent='';$('postVisibility').value='all';$('postCategory').value='all';$('postOrder').value='newest';$('postSearch').value='';if($('postPreview').open)$('postPreview').close();$('previewContent').replaceChildren();$('account-email').textContent='';$('account-form').reset();$('post-form').reset();$('login-form').reset();resetLetter();status(msg);}
+function showSignedOut(msg){closePrivateInbox();window.DCM_ANALYTICS?.clear();window.DCM_MONTHLY?.clear();window.DCM_OFFICE?.clear();session=null;entries=[];editing=null;editingGallery=[];$('editGallery').replaceChildren();$('workspace').hidden=true;showPanel('dashboardOverview',false);$('logout').hidden=true;$('login').hidden=!backend;$('setup').hidden=!!backend;$('posts').replaceChildren();$('postStats').replaceChildren();$('publicationSummary').replaceChildren();$('publicationSummary').hidden=true;$('recentPosts').replaceChildren();$('categoryAnalytics').replaceChildren();$('dashboardUpdated').textContent='';$('postVisibility').value='all';$('postCategory').value='all';$('postOrder').value='newest';$('postSearch').value='';if($('postPreview').open)$('postPreview').close();$('previewContent').replaceChildren();$('account-email').textContent='';$('account-form').reset();$('post-form').reset();$('login-form').reset();resetLetter();status(msg);}
 function token(){if(!session||Date.now()>=session.expires){showSignedOut('Session expired. Sign in again.');throw Error('Session expired.')}return session.access}
 async function authorize(){const ok=await backend.canPublish(token());if(ok!==true){showSignedOut('Your account is not authorised to publish. Contact the owner.');throw Error('Not authorised.')} }
 async function busy(form,fn){const btn=form.querySelector('button[type=submit]');if(btn.disabled)return;btn.disabled=true;try{await fn()}catch(e){status(e.message||'Request failed.')}finally{btn.disabled=false}}
+
+// Same-origin, one-time, in-memory session handoff. No credential in URL or storage.
+const inboxDialog=$('privateInboxDialog'),inboxFrameHost=$('privateInboxFrameHost');
+let inboxHandoff=null;
+function closePrivateInbox(){
+ if(inboxHandoff?.timer)clearTimeout(inboxHandoff.timer);
+ inboxHandoff=null;inboxFrameHost.replaceChildren();
+ if(inboxDialog.open)inboxDialog.close();
+}
+function openPrivateInbox(){
+ try{token()}catch{return}
+ closePrivateInbox();
+ const nonce=crypto.randomUUID(),frame=document.createElement('iframe');
+ frame.title='Private membership inbox';frame.referrerPolicy='no-referrer';
+ const path=new URL('member-admin.html',location.href);path.searchParams.set('v','20261231-inbox-session');path.searchParams.set('dcm_handoff',nonce);
+ frame.src=path.href;
+ const entry={frame,nonce,sent:false,timer:null};
+ inboxHandoff=entry;inboxFrameHost.append(frame);inboxDialog.showModal();
+ entry.timer=setTimeout(()=>{if(inboxHandoff===entry&&!entry.sent){closePrivateInbox();status('Private Inbox could not open. Refresh the dashboard and try again.')}},12000);
+}
+for(const a of document.querySelectorAll('a[href="member-admin.html"]')){
+ a.addEventListener('click',e=>{if(!session||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();openPrivateInbox()});
+}
+$('closePrivateInbox').addEventListener('click',closePrivateInbox);
+inboxDialog.addEventListener('cancel',e=>{e.preventDefault();closePrivateInbox()});
+inboxDialog.addEventListener('close',()=>{if(!inboxDialog.open&&inboxHandoff)closePrivateInbox()});
+window.addEventListener('pagehide',closePrivateInbox);
+window.addEventListener('message',e=>{
+ const entry=inboxHandoff,d=e.data;
+ if(!entry||e.origin!==location.origin||e.source!==entry.frame.contentWindow||!d||d.nonce!==entry.nonce)return;
+ if(d.type==='DCM_INBOX_READY'&&!entry.sent){
+  try{
+   const access=token(),expiresIn=Math.floor((session.expires-Date.now())/1000);
+   if(expiresIn<=0)throw Error('Session expired');
+   entry.sent=true;clearTimeout(entry.timer);
+   entry.frame.contentWindow.postMessage({type:'DCM_INBOX_SESSION',nonce:entry.nonce,access,expiresAt:session.expires},location.origin);
+  }catch{closePrivateInbox();status('Your session expired. Sign in again.')}
+ }else if(d.type==='DCM_INBOX_CLOSE'){closePrivateInbox()}
+ else if(d.type==='DCM_INBOX_LOCK'&&entry.sent){const access=session?.access;showSignedOut('Private Inbox session locked. Sign in again.');if(access)backend.logout(access).catch(()=>{})}
+});
+
 function installSession(s){if(!s||!s.access_token||!s.user?.email||!Number.isFinite(s.expires_in)||s.expires_in<=0)throw Error('Sign-in could not be verified.');session={access:s.access_token,email:s.user.email,expires:Date.now()+s.expires_in*1000}}
 function malaysiaDate(){const d=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kuala_Lumpur',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),v=Object.fromEntries(d.map(p=>[p.type,p.value]));return v.year+'-'+v.month+'-'+v.day}
 function newPost(){$('post-form').reset();editing=null;editingGallery=[];renderEditGallery();$('post-form').elements.date.value=malaysiaDate();$('compose-heading').textContent='အသစ်တင်ရန် / New post';$('current-photo').textContent='';}
