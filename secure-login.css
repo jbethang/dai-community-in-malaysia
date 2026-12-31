@@ -21,3 +21,10 @@
 .secure-login-notice{display:flex;align-items:flex-start;gap:8px;border-top:1px solid #e3ece5;margin:22px 0 0;padding-top:16px;font-size:.76rem;line-height:1.65;color:#577068}.secure-login-notice svg{width:18px;height:18px;color:#145543;flex:none;margin-top:2px}
 @media(max-width:680px){.dashboard-page #login.secure-login,.dashboard-page #signin.secure-login{grid-template-columns:1fr;max-width:460px;border-radius:18px;margin:8px auto 20px}.secure-login-brand{padding:18px 18px 20px;gap:9px}.secure-login-logo{width:94px}.dashboard-page .secure-login .secure-login-brand-text h2{font-size:1.18rem}.secure-login-brand-text p{font-size:.75rem;margin:3px 0 0}.secure-login-brand-text>span{font-size:.7rem}.secure-login-brand-note{display:none}.secure-login-content{padding:23px 19px}.dashboard-page .secure-login .secure-login-content h2{margin-top:13px;font-size:1.55rem}.secure-login-description{font-size:.85rem;margin-bottom:17px}}
 @media print{.secure-login{display:none!important}}
+
+/* Optional non-blocking original logo reveal, one play per page. */
+.secure-login-brand .login-logo-flight{position:relative;width:clamp(150px,20vw,236px);aspect-ratio:1;min-width:0;isolation:isolate;overflow:hidden;display:grid;place-items:center}
+.secure-login-brand .login-logo-flight .secure-login-logo{position:absolute;inset:0;width:100%;height:100%;padding:8%;object-fit:contain;filter:drop-shadow(0 6px 10px #05291e66)}
+.secure-login-brand .login-logo-flight canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.secure-login-brand .login-logo-flight[data-state=playing] .secure-login-logo,.secure-login-brand .login-logo-flight[data-state=paused] .secure-login-logo{visibility:hidden}
+@media(max-width:680px){.secure-login-brand .login-logo-flight{width:132px}.secure-login-brand .login-logo-flight .secure-login-logo{width:100%}}

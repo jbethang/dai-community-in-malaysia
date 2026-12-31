@@ -3,7 +3,8 @@
 (() => {
   'use strict';
   const stage=document.getElementById('logoFlightStage'),canvas=document.getElementById('logoFlightCanvas'),motion=document.getElementById('connectionMotion');
-  if (!stage||!canvas||!motion||!canvas.getContext) return;
+  if (!stage||!canvas||!canvas.getContext) return;
+  const loginMode=stage.dataset.logoContext==='login',speed=loginMode?1.4:1;
   const ctx=canvas.getContext('2d',{alpha:true});
   if (!ctx) return;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
@@ -36,7 +37,7 @@
     const spread=rest?0:(.86+.14*Math.sin(phase))*(1-land),rotation=rest?0:mix(48,0,land)-6*Math.sin(phase)*spread,scale=rest?1:mix(.68,1,smooth(u));
     const turn=n===1&&!rest?smooth((u-.72)/.26):1;
     const mirror=turn<.5?-1:1,compression=Math.max(.11,Math.abs(Math.cos(Math.PI*turn)));
-    ctx.save();ctx.translate(x,y);ctx.scale(scale*mirror*compression,scale);ctx.rotate(rotation*Math.PI/180);
+    ctx.save();if(loginMode&&!rest){ctx.shadowColor='rgba(239,221,166,.68)';ctx.shadowBlur=5;}ctx.translate(x,y);ctx.scale(scale*mirror*compression,scale);ctx.rotate(rotation*Math.PI/180);
     wing(phase,-1,spread);wing(phase,1,spread);ctx.drawImage(assets[n+2],-420,-420,840,840);ctx.restore();
   }
   // The text is part of the original raster artwork: reveal the whole outer
@@ -69,11 +70,11 @@
     }
   }
   function still(state='still'){cancelAnimationFrame(frame);frame=0;last=0;canvas.hidden=true;stage.dataset.state=state}
-  function eligible(){return !finished&&!failed&&visible&&!document.hidden&&motion.getAttribute('aria-pressed')!=='true'&&(!reduce.matches||explicit)&&(!slow()||explicit)}
+  function eligible(){return !finished&&!failed&&visible&&stage.getClientRects().length>0&&!document.hidden&&motion?.getAttribute('aria-pressed')!=='true'&&(!reduce.matches||explicit)&&(!slow()||explicit)}
   function tick(now) {
     frame=0;
     if(!eligible()){last=0;if(elapsed>0&&!finished)stage.dataset.state='paused';return}
-    if(last)elapsed+=Math.min((now-last)/1000,.1);
+    if(last)elapsed+=Math.min((now-last)/1000,.1)*speed;
     last=now;render(elapsed);
     if(elapsed>=5.65){finished=true;still('complete');return}
     frame=requestAnimationFrame(tick);
@@ -94,7 +95,7 @@
     if(!eligible()||frame)return;
     render(elapsed);canvas.hidden=false;stage.dataset.state='playing';last=0;frame=requestAnimationFrame(tick);
   }
-  motion.addEventListener('click',()=>{explicit=motion.getAttribute('aria-pressed')==='false';sync()});
+  motion?.addEventListener('click',()=>{explicit=motion.getAttribute('aria-pressed')==='false';sync()});
   reduce.addEventListener?.('change',()=>{explicit=false;sync()});
   navigator.connection?.addEventListener?.('change',sync);
   document.addEventListener('visibilitychange',sync);
