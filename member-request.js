@@ -21,7 +21,7 @@ async function selectPhoto(input,other){
  finally{if(g===photoGeneration)photoPending=false}
 }
 fields.photo.addEventListener('change',()=>selectPhoto(fields.photo,fields.camera));fields.camera.addEventListener('change',()=>selectPhoto(fields.camera,fields.photo));clearButton.addEventListener('click',clearPhoto);
-fields.kind.addEventListener('change',()=>{result.textContent='';typeChange()});if(new URLSearchParams(location.search).get('type')==='contact')fields.kind.value='contact';typeChange();
+fields.kind.addEventListener('change',()=>{result.textContent='';typeChange()});const requestedType=new URLSearchParams(location.search).get('type');if(['new','renewal','contact'].includes(requestedType))fields.kind.value=requestedType;typeChange();
 (async()=>{try{if(await api?.available()!==true)throw Error();document.getElementById('form-card').hidden=false;avail.textContent='လျှောက်လွှာတင်နိုင်ပါသည် / Applications open.'}catch{avail.textContent='လက်ရှိ လျှောက်လွှာတင်၍ မရသေးပါ။ / Requests are not available yet.'}})();
 form.addEventListener('submit',async e=>{
  e.preventDefault();if(submit.disabled)return;

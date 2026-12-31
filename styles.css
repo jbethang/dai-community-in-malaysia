@@ -202,3 +202,94 @@ html[data-text-size="large"]{font-size:18px}html[data-text-size="extra"]{font-si
 .connection-display .community-network{max-width:220px}
 @media(min-width:1000px){.connection-display{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:3px}.connection-display .community-network{max-width:230px}}
 @media(max-width:620px){.logo-flight-stage{width:min(100%,235px)}.connection-display .community-network{max-width:180px}}
+
+/* 2027 public refresh: one consistent green/gold editorial system. */
+.pathway-grid .pathway-icon{border-radius:13px;box-shadow:0 3px 12px #153f2f13;border:0;background:var(--icon-bg);color:var(--icon-color);width:46px;height:46px}
+.pathway-icon svg,.notice-icon svg{width:24px;height:24px}
+.category-tag{display:inline-flex!important;align-items:center;gap:6px;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.category-tag svg{width:17px;height:17px;flex:none}
+.category-tag span{min-width:0}
+.category-announcement,.category-celebration,.category-culture,.category-fundraising{background:#f9eac1!important;color:#71500f!important}
+.category-emergency{background:#fce3db!important;color:#9a3428!important}
+.service-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.service-shortcut{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;padding:17px;background:linear-gradient(150deg,#fff,#f3f8f2);border:1px solid var(--line);border-radius:17px;text-decoration:none;color:var(--green);box-shadow:0 5px 16px #153f2f0b;overflow-wrap:anywhere}
+.service-shortcut strong{line-height:1.65;font-size:1rem}
+.service-shortcut small{color:var(--muted);line-height:1.6}
+.service-arrow{position:absolute;right:15px;top:15px;color:#438364}
+.upcoming-activities{padding:clamp(15px,3vw,24px);border:1px solid #d7e6d9;background:linear-gradient(140deg,#fff,#f0f7f0);border-radius:20px;margin-bottom:20px}
+.upcoming-activities .notice-heading h2{color:var(--green)}
+.upcoming-activities .notice-heading .eyebrow{color:#526e5e}
+.upcoming-icon{background:#dfefe2;color:var(--green)}
+#upcomingNote,#upcomingStatus{color:var(--muted);font-size:.88rem;line-height:1.8;margin:8px 0}
+.upcoming-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.upcoming-card{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;padding:14px;border:1px solid #d8e4d7;border-left:4px solid var(--gold);border-radius:12px;background:#fff;overflow-wrap:anywhere}
+.upcoming-card time{font-size:1rem;font-weight:800;color:var(--green)}
+.upcoming-card strong{line-height:1.6}
+.upcoming-card small{color:var(--muted)}
+.upcoming-card>a{color:var(--green);font-weight:700;font-size:.83rem;margin-top:auto}
+.photo-link{position:relative;overflow:hidden;border-radius:10px;cursor:zoom-in}
+.photo-link:focus-visible,.service-shortcut:focus-visible{outline:3px solid #145543;outline-offset:2px}
+.gallery-slide .photo-link{border-radius:0}
+.photo-link::after{content:"+";display:grid;place-items:center;position:absolute;right:8px;bottom:8px;width:28px;height:28px;border:1px solid #ffffffb0;border-radius:50%;background:#103a30d9;color:#fff;line-height:1;font-size:1.25rem;font-weight:500;pointer-events:none}
+.activity-card .gallery-slide img.news-image{animation:photo-fade .38s ease-out}
+.photo-viewer{box-sizing:border-box;width:min(960px,calc(100% - 24px));max-width:calc(100% - 24px);max-height:calc(100dvh - 24px);padding:12px;border:1px solid #d9ebe0;border-radius:18px;background:#f4f8f3;color:var(--text);overflow:auto;overscroll-behavior:contain;box-shadow:0 25px 70px #08282050}
+.photo-viewer::backdrop{background:#102d27d9}
+.photo-viewer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
+.photo-viewer-head h2{font-size:1rem;color:var(--green);margin:0}
+.photo-viewer button,.photo-viewer-controls a{display:inline-flex;justify-content:center;align-items:center;min-height:44px;min-width:44px;border:1px solid #b9d1bd;border-radius:10px;background:white;color:var(--green);padding:7px 12px;text-decoration:none;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+.photo-viewer-head button{font-size:1.5rem;line-height:1}
+.photo-viewer button:disabled{opacity:.45;cursor:default}
+.photo-viewer button:focus-visible,.photo-viewer-controls a:focus-visible{outline:3px solid #145543;outline-offset:2px}
+.photo-viewer-stage{background:#0f2d25;border-radius:12px;width:100%;min-height:150px;max-height:min(62vh,640px);overflow:auto;display:flex;justify-content:center;align-items:center}
+.photo-viewer-stage img{display:block;max-width:100%;width:auto;max-height:min(62vh,640px);height:auto;object-fit:contain;animation:photo-fade .26s ease-out}
+.photo-viewer-stage.is-zoomed{display:block}
+.photo-viewer-stage.is-zoomed img{width:180%;max-width:none;max-height:none;height:auto;object-fit:contain;animation:none}
+.photo-viewer-caption{margin:9px 0;color:var(--muted);line-height:1.65;font-size:.9rem;overflow-wrap:anywhere}
+.photo-viewer-controls{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.photo-viewer-controls a{max-width:100%}
+.featured-photo .photo-link{display:block;position:absolute;inset:0;min-height:0}
+.featured-photo .photo-link img{width:100%;height:100%}
+@media(hover:hover){
+ .service-shortcut,.service-shortcut .ui-icon,.service-arrow,.public-photo-grid img,.category-tag svg{transition:transform .22s ease,box-shadow .22s,border-color .22s}
+ .service-shortcut:hover{transform:translateY(-3px);border-color:#a7c7ae;box-shadow:0 9px 22px #153f2f17}
+ .service-shortcut:hover .ui-icon{transform:rotate(-4deg) scale(1.07)}
+ .service-shortcut:hover .service-arrow{transform:translate(2px,-2px)}
+ .public-photo-grid .photo-link:hover img{transform:scale(1.035)}
+ .activity-card:hover .category-tag svg,.important-card:hover .category-tag svg{transform:translateY(-1px)}
+}
+@media(max-width:620px){.upcoming-grid,.service-shortcuts{grid-template-columns:1fr}.service-shortcut{display:grid;grid-template-columns:46px 1fr;gap:2px 12px;align-items:center;padding:12px 32px 12px 12px}.service-shortcut .ui-icon{grid-row:1/3;width:45px;height:45px}.service-shortcut small{grid-column:2}.service-arrow{right:12px;top:12px}.photo-viewer-controls{gap:5px}}
+@media(prefers-reduced-motion:reduce){.service-shortcut,.service-shortcut .ui-icon,.service-arrow,.public-photo-grid img,.category-tag svg{transition:none!important;transform:none!important}.activity-card .gallery-slide img.news-image,.photo-viewer-stage img{animation:none!important}}
+.save-data .service-shortcut,.save-data .service-shortcut .ui-icon,.save-data .service-arrow,.save-data .public-photo-grid img,.save-data .category-tag svg{transition:none!important;transform:none!important}
+.save-data .gallery-slide img.news-image,.save-data .photo-viewer-stage img,.save-data .reveal-in{animation:none!important}
+
+/* Time-gated New Year greeting. The decorative burst is opt-in, one-shot and silent. */
+.new-year-greeting[hidden],.new-year-fireworks[hidden]{display:none!important}
+.new-year-greeting{isolation:isolate;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;padding:clamp(22px,4vw,40px);margin:0 0 20px;border-radius:24px;background:radial-gradient(ellipse at 95% 5%,#36795c 0,transparent 65%),linear-gradient(145deg,#0d4334,#145543);color:#fff;box-shadow:0 14px 30px #143f3020;border:1px solid #d3b365}
+.new-year-greeting::before,.new-year-greeting::after{content:"";pointer-events:none;position:absolute;z-index:-1;border:1px solid #eed89a40;border-radius:50%;width:220px;height:220px;right:-55px;top:-90px}
+.new-year-greeting::after{width:270px;height:270px;right:-80px;top:-115px}
+.new-year-copy{min-width:0}
+.new-year-copy .eyebrow{color:#f7dfa0;letter-spacing:.14em;font-size:.73rem}
+.new-year-copy h2{font-size:clamp(1.6rem,4vw,2.8rem);color:#fff;line-height:1.4;margin:7px 0;overflow-wrap:anywhere}
+.new-year-copy p{color:#f5f8f4;line-height:1.85;max-width:58ch;margin:8px 0}
+.new-year-mark{width:clamp(72px,14vw,132px);height:auto;object-fit:contain;filter:drop-shadow(0 5px 10px #07251b55)}
+.new-year-stars{display:block;width:64px;height:18px;color:#f3d990;overflow:visible}
+.new-year-greeting.new-year-enter{animation:new-year-arrive .75s ease-out both}
+@keyframes new-year-arrive{from{opacity:.65;transform:translateY(9px)}to{opacity:1;transform:none}}
+.new-year-celebrate{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;margin-top:5px;border:1px solid #f3d995;border-radius:12px;background:#f7dda0;color:#3c3b1a;font:inherit;font-weight:800;cursor:pointer;position:relative;z-index:1}
+.new-year-celebrate:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.new-year-celebrate[aria-disabled=true]{cursor:default;background:#e9f2de;border-color:#d2e7d2;color:#145543}
+.new-year-celebrate-status{display:block;font-size:.85rem;color:#f8e4ae;margin-top:7px;line-height:1.7}
+.new-year-fireworks{display:block;position:absolute;z-index:-1;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.firework-burst{color:#f5d780;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;fill:none}
+.firework-burst.burst-two{color:#d4edb6}
+.firework-burst.burst-three{color:#f8e5ab}
+.fireworks-active .firework-burst{animation:firework-glow 1.42s ease-out both}
+.fireworks-active .firework-burst path{transform-box:fill-box;transform-origin:center;animation:firework-rays 1.42s cubic-bezier(.16,.7,.36,1) both}
+.fireworks-active .burst-two,.fireworks-active .burst-two path{animation-delay:.15s}
+.fireworks-active .burst-three,.fireworks-active .burst-three path{animation-delay:.3s}
+@keyframes firework-glow{0%{opacity:0;stroke-dasharray:1 60}25%{opacity:1;stroke-dasharray:30 0}75%{opacity:.8}100%{opacity:0}}
+@keyframes firework-rays{0%{transform:scale(.12)}65%{transform:scale(1.08)}100%{transform:scale(1.15)}}
+@media(max-width:500px){.new-year-greeting{grid-template-columns:minmax(0,1fr) 70px;gap:12px;padding:18px}.new-year-copy h2{font-size:1.5rem}.new-year-copy p{font-size:.88rem}.new-year-mark{width:70px;align-self:start}}
+@media(prefers-reduced-motion:reduce){.new-year-greeting.new-year-enter,.fireworks-active .firework-burst,.fireworks-active .firework-burst path{animation:none!important}.fireworks-active .firework-burst{opacity:.6}}
+.save-data .new-year-greeting.new-year-enter,.save-data .fireworks-active .firework-burst,.save-data .fireworks-active .firework-burst path{animation:none!important}
+.save-data .fireworks-active .firework-burst{opacity:.6}

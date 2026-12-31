@@ -1,5 +1,8 @@
 'use strict';
 const pairs=[
+ ['လာမည့်ရက်စွဲပါ လှုပ်ရှားမှုသတင်းများ','Future-dated activity posts'],
+ ['ကတ်အသစ် လျှောက်ရန်','Apply for a new card'],['အသင်းဝင်ကတ်အသစ် လျှောက်လွှာ','New membership card application'],['ကတ် သက်တမ်းတိုးရန်','Renew your card'],['ယခင်ကတ်အမှတ်ဖြင့် သက်တမ်းတိုးရန်','Renew using your existing card number'],['ရုံးသို့ စာပို့ရန်','Message the office'],['ရုံးနှင့် သီးသန့် ဆက်သွယ်ရန်','Contact the office privately'],
+
  ['ရုံးဝန်ဆောင်မှု','Office services'],
  ['နှလုံးသား','Hearts'],['အတွေးအမြင်','Heads'],['လက်များ','Hands'],['အတူတကွ','Together'],
  ['သတင်းများ ကြည့်ရန်','Browse news'],['မြန်မာ · English','Myanmar · English'],['သီးသန့် လျှောက်လွှာ','Private requests'],['ရုံး၏ ထုတ်ပြန်ချက်များ','Official updates'],['အသင်းဝင်များ','Members'],['အတူတကွ ဆက်သွယ်ကူညီခြင်း','Connected as a community'],['အသင်းဝင်များအတွက် ရုံးဝန်ဆောင်မှုနှင့် အသုံးဝင်သော အချက်အလက်များ တစ်နေရာတည်းတွင်။','Office services and useful information for community members in one place.'],['အရင်းအမြစ်များနှင့် တရားဝင် Link များ','Resources and official links'],['အသင်းဝင်ကတ်နှင့် ဆက်သွယ်ရန်','Community card and contact requests'],['ရုံးဖုန်း၊ အီးမေးလ်နှင့် ရုံးချိန်','Office phone, email and hours'],
@@ -58,16 +61,72 @@ const elem=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.
 function filterResources(){const q=search.value.trim().toLowerCase();let n=0;for(const c of cards){const match=(c.dataset.search+' '+c.textContent).toLowerCase().includes(q);c.hidden=!match;n+=Number(match)}empty.hidden=!!n}
 const activeSlides=[];
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+const saveData=!!navigator.connection?.saveData;
+if(saveData)document.documentElement.classList.add('save-data');
+const categoryIconPaths=Object.freeze({
+ community:'M9 4a3 3 0 1 0 .01 6A3 3 0 0 0 9 4ZM2 21v-3a7 7 0 0 1 14 0v3M17 4a3 3 0 0 1 0 6m2 5c2 1 3 3 3 6',
+ education:'M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3V5Zm9 2v14',
+ outreach:'M3 12l5-5 4 3 4-3 5 5-6 6a3 3 0 0 1-4 0l-8-6Zm6-1 3 3 3-3',
+ meeting:'M3 4h18v12H9l-6 4V4Zm4 5h10m-10 4h6',
+ celebration:'M5 19l4-13 9 9-13 4Zm7-14 1-3m4 6 4-1m-1 5 2 2',
+ other:'M5 12h.01M12 12h.01M19 12h.01',
+ announcement:'M3 10v5h5l9 4V6l-9 4H3Zm5 5 2 6h4m6-12v4',
+ news:'M5 4h11v16H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm2 4h5m-5 4h5m-5 4h5m4-8h4v10a2 2 0 0 1-2 2h-2',
+ health:'M12 20S3 14 3 8a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 12-9 12Zm0-12v7m-3-3h6',
+ legal:'M12 4v15m-7 2h14M4 8h16M6 8l-3 7h6L6 8Zm12 0-3 7h6l-3-7Z',
+ humanitarian:'M12 20s-8-5-8-10a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5-8 10-8 10Zm-9 1h18',
+ employment:'M3 8h18v12H3V8Zm6 0V4h6v4M3 13h18m-11 0v3h4v-3',
+ sports:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 5 5 4-2 6H9l-2-6 5-4Zm0-5v5m10 5-5-1m1 9-3-3m-9 3 3-3M2 12l5-1',
+ culture:'M3 7h18M6 7V4h12v3M5 7v12m14-12v12M3 19h18M8 11h8m-8 4h8',
+ youth:'M12 3 4 14h7l-1 7 10-11h-8l1-7',
+ family:'M7 5a3 3 0 1 0 .01 6A3 3 0 0 0 7 5ZM17 5a3 3 0 1 0 .01 6A3 3 0 0 0 17 5ZM2 20v-2a5 5 0 0 1 10 0v2m0 0v-2a5 5 0 0 1 10 0v2',
+ volunteer:'M3 14l5 5a3 3 0 0 0 4 0l9-8M4 5l4 4 3-3 4 4 5-5',
+ fundraising:'M4 9h16v12H4V9Zm6 0V5a2 2 0 1 1 2 2m0 2V5a2 2 0 1 1 2 2M2 9h20m-10 0v12',
+ emergency:'M12 3 2 21h20L12 3Zm0 6v5m0 3h.01',
+ training:'M3 4h18v13H3V4Zm9 13v4m-5 0h10M7 9h10m-10 4h7'
+});
+function categoryTag(category,text){
+ const tag=elem('span',null,'tag category-tag category-'+category),svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),path=document.createElementNS('http://www.w3.org/2000/svg','path');
+ svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.8');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');
+ path.setAttribute('d',categoryIconPaths[category]||categoryIconPaths.other);svg.append(path);tag.append(svg,elem('span',text));return tag;
+}
+
 const connectionMotion=document.getElementById('connectionMotion'),connectionVisual=document.getElementById('connectionVisual');let connectionPaused=reducedMotion.matches;
 function syncConnectionMotion(){connectionVisual.classList.toggle('motion-paused',connectionPaused);connectionMotion.setAttribute('aria-label',connectionPaused?translate('လှုပ်ရှားမှုဖွင့်ရန်','Play animation'):translate('လှုပ်ရှားမှုပိတ်ရန်','Pause animation'));connectionMotion.setAttribute('aria-pressed',String(connectionPaused))}
 connectionMotion.addEventListener('click',()=>{connectionPaused=!connectionPaused;syncConnectionMotion()});syncConnectionMotion();
 
+const photoViewer=document.getElementById('photoViewer'),viewerImage=document.getElementById('photoViewerImage'),viewerStage=document.getElementById('photoViewerStage'),viewerCaption=document.getElementById('photoViewerCaption'),viewerClose=document.getElementById('photoViewerClose'),viewerPrev=document.getElementById('photoViewerPrev'),viewerNext=document.getElementById('photoViewerNext'),viewerZoom=document.getElementById('photoViewerZoom'),viewerOriginal=document.getElementById('photoViewerOriginal');
+let viewerPaths=[],viewerIndex=0,viewerTrigger=null,viewerTitle='';
+function zoomPhoto(value){viewerStage.classList.toggle('is-zoomed',value);viewerZoom.setAttribute('aria-pressed',String(value));viewerZoom.textContent=value?translate('ပုံမှန်အရွယ်','Fit photo'):translate('ချဲ့ကြည့်ရန်','Zoom in');if(!value)viewerStage.scrollTo(0,0)}
+function showPhoto(i){
+ if(!viewerPaths.length)return;
+ viewerIndex=(i+viewerPaths.length)%viewerPaths.length;zoomPhoto(false);viewerImage.src=viewerPaths[viewerIndex];viewerImage.alt=translate('အများပြည်သူအတွက် မှတ်တမ်းပုံ','Public event photo')+' '+(viewerIndex+1);
+ viewerCaption.textContent=viewerTitle+' · '+(viewerIndex+1)+' / '+viewerPaths.length;viewerOriginal.href=viewerPaths[viewerIndex];viewerPrev.disabled=viewerPaths.length===1;viewerNext.disabled=viewerPaths.length===1;
+}
+function openPhoto(paths,i,title,trigger){
+ if(typeof photoViewer.showModal!=='function'||photoViewer.open)return false;
+ viewerPaths=paths;viewerTitle=title;viewerTrigger=trigger;
+ document.getElementById('photoViewerTitle').textContent=translate('မှတ်တမ်းဓာတ်ပုံများ','Photo gallery');viewerClose.setAttribute('aria-label',translate('ပိတ်ရန်','Close photo'));viewerPrev.setAttribute('aria-label',translate('ရှေ့ပုံ','Previous photo'));viewerNext.setAttribute('aria-label',translate('နောက်ပုံ','Next photo'));viewerOriginal.textContent=translate('ပုံအပြည့်ဖွင့်ရန်','Open original photo')+' ↗';
+ showPhoto(i);photoViewer.showModal();viewerClose.focus({preventScroll:true});return true;
+}
+viewerClose.addEventListener('click',()=>photoViewer.close());
+photoViewer.addEventListener('cancel',e=>{e.preventDefault();photoViewer.close()});
+photoViewer.addEventListener('close',()=>{const trigger=viewerTrigger;viewerPaths=[];viewerTrigger=null;viewerImage.removeAttribute('src');viewerOriginal.removeAttribute('href');if(trigger?.isConnected)trigger.focus({preventScroll:true})});
+photoViewer.addEventListener('click',e=>{if(e.target===photoViewer){const r=photoViewer.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)photoViewer.close()}});
+photoViewer.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();showPhoto(viewerIndex+(e.key==='ArrowLeft'?-1:1))}});
+viewerPrev.addEventListener('click',()=>showPhoto(viewerIndex-1));viewerNext.addEventListener('click',()=>showPhoto(viewerIndex+1));viewerZoom.addEventListener('click',()=>zoomPhoto(viewerZoom.getAttribute('aria-pressed')!=='true'));
+function photoLink(url,i,paths,record,im=null){
+ if(!im){im=elem('img',null,'news-image');im.src=url;im.alt=translate('အများပြည်သူအတွက် မှတ်တမ်းပုံ','Public event photo')+' '+(i+1);im.loading='lazy';im.decoding='async';im.width=960;im.height=640}
+ const link=elem('a',null,'photo-link');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.setAttribute('aria-label',translate('ဓာတ်ပုံ ချဲ့ကြည့်ရန်','View larger photo')+' '+(i+1));link.append(im);
+ link.addEventListener('click',e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;if(openPhoto(paths,i,language==='en'?(record.titleEn||record.title):record.title,link))e.preventDefault()});
+ return link;
+}
 function renderGallery(target,record){
  if(!remoteAPI)return;
  const paths=DCM_NEWS.galleryList(record).map(path=>remoteAPI.publicImage(path)).filter(Boolean);if(!paths.length)return;
- function item(url,i){const im=elem('img',null,'news-image');im.src=url;im.alt=translate('အများပြည်သူအတွက် မှတ်တမ်းပုံ','Public event photo')+' '+(i+1);im.loading='lazy';im.decoding='async';im.width=960;im.height=640;const link=elem('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.append(im);return link}
+ function item(url,i){return photoLink(url,i,paths,record)}
  const section=elem('div',null,'photo-carousel'),stage=elem('div',null,'gallery-slide');section.setAttribute('role','region');section.setAttribute('aria-label',translate('ဓာတ်ပုံများ','Photo gallery'));section.append(stage);target.append(section);
- let index=0,playing=!reducedMotion.matches,last=Date.now(),hover=false;
+ let index=0,playing=false,last=Date.now(),hover=false;
  const controls=elem('div',null,'gallery-controls'),prev=elem('button','‹'),next=elem('button','›'),toggle=elem('button'),count=elem('span',null,'gallery-counter');
  for(const button of [prev,next,toggle])button.type='button';
  prev.setAttribute('aria-label',translate('ရှေ့ပုံ','Previous photo'));next.setAttribute('aria-label',translate('နောက်ပုံ','Next photo'));count.setAttribute('aria-live','off');
@@ -77,11 +136,25 @@ function renderGallery(target,record){
  show(0);
  if(paths.length>1){controls.append(prev,count,toggle,next);section.append(controls);sync();
  const more=elem('details',null,'photo-gallery-more');more.append(elem('summary',translate('မှတ်တမ်းဓာတ်ပုံများ ကြည့်ရန်','View photo gallery')+' ('+paths.length+')'));const rest=elem('div',null,'public-photo-grid');paths.forEach((url,i)=>rest.append(item(url,i)));more.append(rest);target.append(more);
- activeSlides.push(()=>{const r=section.getBoundingClientRect();if(playing&&!document.hidden&&!hover&&!section.contains(document.activeElement)&&r.bottom>0&&r.top<innerHeight&&Date.now()-last>=5500)show(index+1)});
+ activeSlides.push(()=>{const r=section.getBoundingClientRect();if(playing&&!photoViewer.open&&!document.hidden&&!hover&&!section.contains(document.activeElement)&&r.bottom>0&&r.top<innerHeight&&Date.now()-last>=5500)show(index+1)});
  }
 }
 setInterval(()=>activeSlides.forEach(step=>step()),1000);
-function renderImportant(){const root=document.getElementById('importantFeed'),msg=document.getElementById('importantStatus');root.replaceChildren();const notes=activities.filter(a=>a.category==='announcement'||a.category==='emergency').slice(0,3);msg.hidden=notes.length>0&&!remoteError;msg.textContent=remoteError?translate('လက်ရှိ ထုတ်ပြန်ချက်များ ရယူမရသေးပါ။','Live announcements temporarily unavailable.'):!loaded?(loadError?translate('ထုတ်ပြန်ချက်များ ရယူမရသေးပါ။','Could not load announcements.'):translate('ထုတ်ပြန်ချက်များကို ရယူနေပါသည်။','Loading announcements…')):translate('လက်ရှိ အရေးကြီးထုတ်ပြန်ချက် မရှိသေးပါ။','No important announcements at this time.');for(const a of notes){const card=elem('article',null,'important-card font-'+DCM_NEWS.fontStyle(a.font_style)+(a.category==='emergency'?' emergency':''));card.append(elem('span',translate(...categories[a.category])+' · '+a.date,'tag'),elem('h3',language==='en'?(a.titleEn||a.title):a.title),elem('p',language==='en'?(a.summaryEn||a.summary):a.summary));renderGallery(card,a);if(a.link){try{let u=new URL(a.link);if(u.protocol==='https:'&&!u.username&&!u.password){const link=elem('a',translate('ပိုမိုဖတ်ရှုရန်','More details'),'btn outline');link.href=u.href;link.target='_blank';link.rel='noopener noreferrer';card.append(link)}}catch{}}root.append(card)}}
+function renderImportant(){const root=document.getElementById('importantFeed'),msg=document.getElementById('importantStatus');root.replaceChildren();const notes=activities.filter(a=>a.category==='announcement'||a.category==='emergency').slice(0,3);msg.hidden=notes.length>0&&!remoteError;msg.textContent=remoteError?translate('လက်ရှိ ထုတ်ပြန်ချက်များ ရယူမရသေးပါ။','Live announcements temporarily unavailable.'):!loaded?(loadError?translate('ထုတ်ပြန်ချက်များ ရယူမရသေးပါ။','Could not load announcements.'):translate('ထုတ်ပြန်ချက်များကို ရယူနေပါသည်။','Loading announcements…')):translate('လက်ရှိ အရေးကြီးထုတ်ပြန်ချက် မရှိသေးပါ။','No important announcements at this time.');for(const a of notes){const card=elem('article',null,'important-card font-'+DCM_NEWS.fontStyle(a.font_style)+(a.category==='emergency'?' emergency':''));card.append(categoryTag(a.category,translate(...categories[a.category])+' · '+a.date),elem('h3',language==='en'?(a.titleEn||a.title):a.title),elem('p',language==='en'?(a.summaryEn||a.summary):a.summary));renderGallery(card,a);if(a.link){try{let u=new URL(a.link);if(u.protocol==='https:'&&!u.username&&!u.password){const link=elem('a',translate('ပိုမိုဖတ်ရှုရန်','More details'),'btn outline');link.href=u.href;link.target='_blank';link.rel='noopener noreferrer';card.append(link)}}catch{}}root.append(card)}}
+function renderUpcoming(){
+ const root=document.getElementById('upcomingFeed'),msg=document.getElementById('upcomingStatus');root.replaceChildren();
+ document.getElementById('upcomingHeading').textContent=translate('လာမည့်ရက်စွဲပါ လှုပ်ရှားမှုသတင်းများ','Future-dated activity posts');
+ document.getElementById('upcomingNote').textContent=translate('အများပြည်သူသို့ ထုတ်ပြန်ထားသော အနာဂတ်ရက်စွဲပါ သတင်းများသာ ဖြစ်ပါသည်။ ပွဲရက်နှင့် အချိန်ကို သက်ဆိုင်ရာထုတ်ပြန်ချက်တွင် စစ်ဆေးပါ။','Only published activity posts with upcoming dates are shown here. This is not a confirmed event calendar; check individual announcements for event times.');
+ const pts=new Intl.DateTimeFormat('en',{timeZone:'Asia/Kuala_Lumpur',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),part=t=>pts.find(p=>p.type===t)?.value;
+ const now=part('year')+'-'+part('month')+'-'+part('day');
+ const kinds=new Set(['community','meeting','celebration','education','outreach','sports','culture','youth','family','volunteer','fundraising','training']);
+ const dates=activities.filter(a=>kinds.has(a.category)&&a.date>=now&&Number.isFinite(Date.parse(a.date+'T00:00:00Z'))&&new Date(a.date+'T00:00:00Z').toISOString().slice(0,10)===a.date).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,3);
+ msg.hidden=dates.length>0&&!remoteError;
+ msg.textContent=remoteError?translate('လက်ရှိ လှုပ်ရှားမှုသတင်းများ ရယူမရသေးပါ။','Live activity posts are temporarily unavailable.'):!loaded?translate('သတင်းများကို ရယူနေပါသည်။','Loading activity posts…'):translate('လက်ရှိ လာမည့်ရက်စွဲပါ ထုတ်ပြန်ထားသော လှုပ်ရှားမှုသတင်း မရှိသေးပါ။','No published activity posts with upcoming dates at this time.');
+ for(const a of dates){const card=elem('div',null,'upcoming-card'),d=new Date(a.date+'T00:00:00Z'),languageCode=language==='en'?'en-GB':'my-MM',date=elem('time',new Intl.DateTimeFormat(languageCode,{dateStyle:'medium',timeZone:'UTC'}).format(d));date.dateTime=a.date;
+ const title=language==='en'?(a.titleEn||a.title):a.title,link=elem('a',translate('သတင်းကြည့်ရန်','View post')+' →');link.href='#activities';link.addEventListener('click',()=>{filter.value=a.category;document.getElementById('activitySearch').value=title;renderActivities()});
+ card.append(date,categoryTag(a.category,translate(...categories[a.category])),elem('strong',title));if(a.location)card.append(elem('small',a.location));card.append(link);root.append(card)}
+}
 function renderFeaturedStory(){
  const root=document.getElementById('featuredStory');root.replaceChildren();root.hidden=true;
  if(!loaded||!remoteAPI)return;
@@ -94,7 +167,7 @@ function renderFeaturedStory(){
  if(!story)return;
  const figure=elem('figure',null,'featured-photo'),img=elem('img');
  img.src=photo;img.alt=translate('အများပြည်သူသို့ ထုတ်ပြန်ထားသော လှုပ်ရှားမှုမှတ်တမ်းပုံ','Published community activity photograph');img.width=960;img.height=640;img.decoding='async';img.loading='lazy';
- figure.append(img);
+ figure.append(photoLink(photo,0,DCM_NEWS.galleryList(story).map(p=>remoteAPI.publicImage(p)).filter(Boolean),story,img));
  const caption=elem('figcaption',translate('အသိုင်းအဝိုင်း မှတ်တမ်း','Community moments'));figure.append(caption);
  const body=elem('div',null,'featured-body'),meta=elem('div',null,'featured-meta');
  meta.append(elem('span',translate(...categories[story.category]),'featured-category'),elem('time',story.date));meta.lastElementChild.dateTime=story.date;
@@ -106,11 +179,11 @@ function renderFeaturedStory(){
  root.append(figure,body);root.hidden=false;
  img.addEventListener('error',()=>{if(root.contains(img))root.hidden=true},{once:true});
 }
-function renderActivities(){activeSlides.length=0;renderImportant();renderFeaturedStory();const parent=document.getElementById('activityFeed'),status=document.getElementById('activityStatus');parent.replaceChildren();if(!loaded){status.hidden=false;status.textContent=loadError?translate('သတင်းများ ရယူမရသေးပါ။ နောက်မှ ပြန်ကြည့်ပါ။','Could not load activity updates. Please try again later.'):translate('အတည်ပြုထားသော သတင်းများကို ရယူနေပါသည်။','Loading approved activity updates…');return}
+function renderActivities(){activeSlides.length=0;renderImportant();renderUpcoming();renderFeaturedStory();const parent=document.getElementById('activityFeed'),status=document.getElementById('activityStatus');parent.replaceChildren();if(!loaded){status.hidden=false;status.textContent=loadError?translate('သတင်းများ ရယူမရသေးပါ။ နောက်မှ ပြန်ကြည့်ပါ။','Could not load activity updates. Please try again later.'):translate('အတည်ပြုထားသော သတင်းများကို ရယူနေပါသည်။','Loading approved activity updates…');return}
  const q=document.getElementById('activitySearch').value.trim().toLowerCase();const items=activities.filter(a=>(!filter.value||a.category===filter.value)&&(!q||[a.title,a.summary,a.titleEn,a.summaryEn,a.location].join(' ').toLowerCase().includes(q)));
  status.hidden=items.length>0&&!remoteError;status.textContent=remoteError?translate('လက်ရှိ live သတင်းအသစ်များ ရယူမရသေးပါ။ ရှိပြီးသား အများသုံးသတင်းများကို ပြသထားသည်။','Live updates are temporarily unavailable. Showing existing public announcements, if any.'):activities.length?translate('ဤအမျိုးအစားတွင် သတင်းမရှိသေးပါ။','No activities in this category.'):translate('လောလောဆယ် အတည်ပြုပြီး အများပြည်သူထံ ထုတ်ပြန်ထားသော activity သတင်း မရှိသေးပါ။','No community activity announcements have been published yet.');
  for(const a of items){const c=elem('article',null,'activity-card font-'+DCM_NEWS.fontStyle(a.font_style));let d=a.date;try{d=new Intl.DateTimeFormat(language==='en'?'en-GB':'my-MM',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(a.date+'T00:00:00Z'))}catch{}
- const meta=elem('div',null,'news-card-meta'),date=elem('time',d);date.dateTime=a.date;meta.append(elem('span',translate(...(categories[a.category]||categories.other)),'tag'),date);c.append(meta,elem('h3',language==='en'?(a.titleEn||a.title):a.title),elem('p',language==='en'?(a.summaryEn||a.summary):a.summary));
+ const meta=elem('div',null,'news-card-meta'),date=elem('time',d);date.dateTime=a.date;meta.append(categoryTag(a.category,translate(...(categories[a.category]||categories.other))),date);c.append(meta,elem('h3',language==='en'?(a.titleEn||a.title):a.title),elem('p',language==='en'?(a.summaryEn||a.summary):a.summary));
  if(a.location)c.append(elem('p',a.location,'activity-meta'));if(a.link){try{let u=new URL(a.link);if(u.protocol==='https:'&&!u.username&&!u.password){const link=elem('a',translate('ပိုမိုဖတ်ရှုရန်','More details'),'btn outline');link.href=u.href;link.target='_blank';link.rel='noopener noreferrer';c.append(link)}}catch{}}
  renderGallery(c,a);
  parent.append(c)
@@ -118,8 +191,33 @@ function renderActivities(){activeSlides.length=0;renderImportant();renderFeatur
 }
 function chooseLanguage(lang){language=lang;document.documentElement.lang=lang;document.getElementById('langMy').setAttribute('aria-pressed',String(lang==='my'));document.getElementById('langEn').setAttribute('aria-pressed',String(lang==='en'));
  try{localStorage.setItem('dcm-public-language',lang)}catch{}for(const t of textNodes)t.node.nodeValue=t.original.replace(t.value,t.pair[lang==='en'?1:0]);
- document.querySelector('.hero-title').textContent=translate('အတူတကွ ခွန်အားဖြစ်စေမယ့် လူမှုအသိုင်းအဝိုင်း','Building strength together as a community');search.placeholder=translate('UNHCR၊ ဥပဒေ၊ ကျန်းမာရေး၊ ပညာရေး…','UNHCR, legal, health, education…');filterResources();renderSettingsLabels();renderActivities();
+ document.querySelector('.hero-title').textContent=translate('အတူတကွ ခွန်အားဖြစ်စေမယ့် လူမှုအသိုင်းအဝိုင်း','Building strength together as a community');search.placeholder=translate('UNHCR၊ ဥပဒေ၊ ကျန်းမာရေး၊ ပညာရေး…','UNHCR, legal, health, education…');filterResources();renderSettingsLabels();renderActivities();updateNewYear();
 }
+// Time-gated display based on explicit Malaysia UTC offset.
+const newYearGreeting=document.getElementById('newYearGreeting');
+const newYearStart=Date.parse('2027-01-01T00:00:00+08:00'),newYearEnd=Date.parse('2027-01-08T00:00:00+08:00');
+let greetingTimer,fireworkTimer,celebrated=false;
+const celebrateButton=document.getElementById('newYearCelebrate'),fireworks=document.getElementById('newYearFireworks');
+function clearFireworks(){clearTimeout(fireworkTimer);fireworks.setAttribute('hidden','');fireworks.classList.remove('fireworks-active')}
+function translateCelebration(){
+ celebrateButton.textContent=celebrated?translate('နှစ်သစ်မင်္ဂလာ!','Happy New Year!'):translate('နှစ်သစ်ကို ကြိုဆိုမယ်','Celebrate the New Year');
+ document.getElementById('newYearCelebrateStatus').textContent=celebrated?translate('၂၀၂၇ ခုနှစ်သစ် မင်္ဂလာရှိပါစေ။','Wishing you a wonderful 2027.'):'';
+}
+celebrateButton.addEventListener('click',()=>{
+ if(celebrated||newYearGreeting.hidden)return;
+ celebrated=true;celebrateButton.setAttribute('aria-disabled','true');translateCelebration();
+ fireworks.removeAttribute('hidden');fireworks.classList.add('fireworks-active');fireworkTimer=setTimeout(clearFireworks,2000);
+});
+function updateNewYear(){
+ const now=Date.now(),visible=now>=newYearStart&&now<newYearEnd;
+ translateCelebration();document.getElementById('newYearHeading').textContent=translate('နှစ်သစ်မင်္ဂလာ ၂၀၂၇','Happy New Year 2027');
+ document.getElementById('newYearMessage').textContent=translate('၂၀၂၇ ခုနှစ်သစ်တွင် မိသားစုတိုင်း ငြိမ်းချမ်းခြင်း၊ ကျန်းမာခြင်းနှင့် သာယာဝပြောခြင်းများ ရရှိကြပါစေ။ စည်းလုံးညီညွတ်စွာ ပိုမိုကောင်းမွန်သော အနာဂတ်ကို အတူတကွ တည်ဆောက်နိုင်ကြပါစေ။','May the New Year bring peace, good health and prosperity to every family. United in hope, may we build a brighter future together.');
+ if(visible&&newYearGreeting.hidden){const img=newYearGreeting.querySelector('img');if(!img.hasAttribute('src'))img.src=img.dataset.src;newYearGreeting.hidden=false;if(!saveData&&!reducedMotion.matches)newYearGreeting.classList.add('new-year-enter')}
+ else if(!visible){newYearGreeting.hidden=true;newYearGreeting.classList.remove('new-year-enter');clearFireworks()}
+ clearTimeout(greetingTimer);if(now<newYearEnd){const next=now<newYearStart?newYearStart:newYearEnd;greetingTimer=setTimeout(updateNewYear,Math.min(60000,Math.max(1,next-now)))}
+}
+document.addEventListener('visibilitychange',updateNewYear);
+window.addEventListener('pageshow',updateNewYear);
 const prefs={normal:'normal',large:'large',extra:'extra'};let size='normal';try{const v=localStorage.getItem('dcm-public-text-size');if(Object.hasOwn(prefs,v))size=v}catch{}
 const settingsPanel=document.getElementById('settingsPanel'),settingsButton=document.getElementById('settingsButton'),settingsLanguage=document.getElementById('settingsLanguage'),settingsText=document.getElementById('settingsText');
 function applySize(value){size=Object.hasOwn(prefs,value)?value:'normal';document.documentElement.dataset.textSize=size;settingsText.value=size;try{localStorage.setItem('dcm-public-text-size',size)}catch{}}
@@ -140,9 +238,9 @@ loadActivities();
 const yearLabel=document.getElementById('copyrightYear');if(yearLabel)yearLabel.textContent=String(new Date().getFullYear());
 
 // Reveal the real community content once as it becomes visible; never hide content.
-if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+if('IntersectionObserver' in window&&!saveData&&!reducedMotion.matches){
  const reveal=new IntersectionObserver(entries=>{
   for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add('reveal-in');reveal.unobserve(entry.target)}
  },{threshold:.12});
- for(const card of document.querySelectorAll('.community-banner,.hero,.pathway-grid>a,.overview article,.resource-grid article,.contact-card,.privacy,.membership-guide'))reveal.observe(card);
+ for(const card of document.querySelectorAll('.community-banner,.hero,.pathway-grid>a,.overview article,.resource-grid article,.contact-card,.privacy,.membership-guide,.upcoming-activities,.service-shortcut'))reveal.observe(card);
 }
