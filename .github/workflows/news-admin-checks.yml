@@ -24,6 +24,7 @@ on:
       - 'supabase/office-records-report.sql'
       - 'supabase/office-record-types.sql'
       - 'supabase/office-record-references.sql'
+      - 'supabase/office-workflow-2027.sql'
       - 'monthly-report.js'
       - 'office-operations.css'
       - 'tests/**'
@@ -90,6 +91,8 @@ jobs:
           psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f tests/office-records-rls.sql
           psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f supabase/office-record-references.sql
           psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f tests/office-reference-rls.sql
+          psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f supabase/office-workflow-2027.sql
+          psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f tests/office-workflow-2027-rls.sql
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 8
