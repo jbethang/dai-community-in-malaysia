@@ -17,7 +17,9 @@ Deno.serve(async req=>{
  const url=Deno.env.get('SUPABASE_URL'),key=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');if(!url||!key)return reply(503);
  // Country supplied by the hosting gateway; never read or forward a raw IP.
  const code=req.headers.get('cf-ipcountry')?.toUpperCase()||'ZZ';
- const country=/^[A-Z]{2}$/.test(code)&&code!=='XX'?code:'ZZ';
+ const valid=(s:unknown):s is string=>typeof s==='string'&&/^[A-Z]{2}$/.test(s)&&s!=='XX'&&s!=='ZZ';
+ // Same-origin Cloudflare country code is a best-effort fallback, not an authentication signal.
+ const country=valid(code)?code:valid(data?.country)?data.country:'ZZ';
  const r=await fetch(url+'/rest/v1/rpc/dcm_analytics_record_country',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({p_device:data.device,p_event:data.event,p_new_visit:data.new_visit,p_country:country}),signal:AbortSignal.timeout(5000)});
  if(!r.ok)return reply(503);
  return reply((await r.json())===true?204:429);
