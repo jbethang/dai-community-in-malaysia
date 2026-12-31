@@ -36,5 +36,28 @@ await p.evaluate(()=>document.fonts.load('16px "DCM Noto Sans Myanmar"','မြ�
  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'horizontal overflow at '+width);const columns=await p.locator('.contact-grid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length);assert.equal(columns,width<=620?1:width>=1050?3:2);
  assert.deepEqual(errors,[]);console.log('Public browser checks passed at '+width+'px');await p.close()
 }
+// The new logo animation is transparent, lazy, one-shot, and respects motion/data preferences.
+for(const preference of ['no-preference','reduce']){
+ const a=await browser.newPage({viewport:{width:390,height:844},reducedMotion:preference});
+ await a.route('https://lobsoztiixidqclyhith.supabase.co/**',r=>r.fulfill({headers:{'access-control-allow-origin':'*','access-control-allow-headers':'apikey,authorization,content-type,prefer','content-type':'application/json'},json:[]}));
+ const requests=[];a.on('request',r=>{if(r.url().includes('/assets/logo-flight/'))requests.push(r.url())});
+ await a.goto('http://127.0.0.1:8765/');
+ const stage=a.locator('#logoFlightStage'),canvas=a.locator('#logoFlightCanvas');
+ await stage.scrollIntoViewIfNeeded();await stage.locator('img').evaluate(i=>i.decode());
+ assert.ok(await stage.locator('img').evaluate(i=>{const c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;const x=c.getContext('2d');x.drawImage(i,0,0);return x.getImageData(0,0,1,1).data[3]===0}));
+ if(preference==='reduce'){
+  await a.waitForTimeout(350);assert.ok(await canvas.isHidden());assert.ok(!requests.some(u=>u.includes('bird-')||u.includes('blank.webp')));
+ }else{
+  await a.waitForFunction(()=>document.getElementById('logoFlightStage').dataset.state==='playing');
+  await a.waitForTimeout(350);assert.ok(await canvas.isVisible());
+  assert.ok(await canvas.evaluate(c=>c.getContext('2d').getImageData(0,0,1,1).data[3]===0));
+  assert.ok(requests.some(u=>u.includes('bird-0.webp'))&&requests.some(u=>u.includes('bird-1.webp')));
+  await a.locator('#connectionMotion').click();await a.waitForFunction(()=>document.getElementById('logoFlightStage').dataset.state==='paused');
+  await a.locator('#connectionMotion').click();await stage.scrollIntoViewIfNeeded();
+  await a.waitForFunction(()=>document.getElementById('logoFlightStage').dataset.state==='complete',null,{timeout:15000});
+  assert.ok(await canvas.isHidden());await a.waitForTimeout(250);assert.equal(await stage.getAttribute('data-state'),'complete');
+ }
+ await a.close();
+}
 const p=await browser.newPage();await p.goto('http://127.0.0.1:8765/news-admin.html');assert.equal(await p.locator('#post-form [name=category] option').count(),20);await p.close();
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

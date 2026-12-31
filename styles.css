@@ -192,3 +192,13 @@ html[data-text-size="large"]{font-size:18px}html[data-text-size="extra"]{font-si
 .activity-card .photo-gallery-more{border-top:1px solid #e2ebe1;padding-top:9px}
 @media(max-width:620px){.featured-story{grid-template-columns:minmax(0,1fr);border-radius:18px}.featured-photo{min-height:0;aspect-ratio:16/10}.featured-body{padding:16px;gap:8px}.featured-body .btn{width:100%;justify-content:center}.activity-grid{gap:12px}.activity-card{padding:14px}.activity-card .gallery-slide img.news-image{height:clamp(165px,52vw,235px)}.banner-text h1{font-size:clamp(1.65rem,6.3vw,2.25rem)}}
 @media(hover:hover){.activity-card:hover{border-color:#a9c9b2;box-shadow:0 12px 30px #183e2f14}}
+
+/* Transparent official logo: a short one-time entrance; no background box. */
+.connection-display{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;justify-items:center;gap:4px}
+.logo-flight-stage{position:relative;isolation:isolate;width:min(100%,280px);aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
+.logo-card .logo-flight-still{display:block;position:absolute;inset:0;width:100%;max-width:none;height:100%;aspect-ratio:auto;object-fit:contain;padding:2.33%;border-radius:0;box-shadow:none;filter:drop-shadow(0 4px 6px #05271e66);pointer-events:none}
+.logo-flight-stage canvas{display:block;width:100%;height:100%;position:absolute;inset:0;pointer-events:none;filter:drop-shadow(0 4px 6px #05271e66)}
+.logo-flight-stage[data-state=playing] .logo-flight-still,.logo-flight-stage[data-state=paused] .logo-flight-still{visibility:hidden}
+.connection-display .community-network{max-width:220px}
+@media(min-width:1000px){.connection-display{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:3px}.connection-display .community-network{max-width:230px}}
+@media(max-width:620px){.logo-flight-stage{width:min(100%,235px)}.connection-display .community-network{max-width:180px}}
