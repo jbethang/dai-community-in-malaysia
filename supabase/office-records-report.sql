@@ -30,7 +30,7 @@ begin
 end $$;
 revoke all on function public.dcm_office_register_save_v2(uuid,integer,date,text,text,text,text,text,text,date) from public,anon,authenticated;grant execute on function public.dcm_office_register_save_v2(uuid,integer,date,text,text,text,text,text,text,date) to authenticated;
 
-create or replace function public.dcm_office_register_save(p_id uuid,p_version integer,p_date date,p_kind text,p_reference text,p_subject text,p_status text,p_due_date date) returns boolean language plpgsql security definer set search_path='' as $
+create or replace function public.dcm_office_register_save(p_id uuid,p_version integer,p_date date,p_kind text,p_reference text,p_subject text,p_status text,p_due_date date) returns boolean language plpgsql security definer set search_path='' as $$
 declare local_today date:=(now() at time zone 'Asia/Kuala_Lumpur')::date; n integer;
 begin
  if not dcm_private.office_access() then raise exception 'Office role required' using errcode='42501';end if;
@@ -41,10 +41,10 @@ begin
  update dcm_private.office_register set work_date=p_date,kind=p_kind,reference=btrim(p_reference),subject=btrim(p_subject),status=p_status,due_date=p_due_date,version=version+1,updated_by=auth.uid(),updated_at=now() where id=p_id and version=p_version and deleted_at is null;
  get diagnostics n=row_count;if n<>1 then raise exception 'Record changed; refresh first' using errcode='40001';end if;
  end if;return true;
-end $;
+end $$;
 revoke all on function public.dcm_office_register_save(uuid,integer,date,text,text,text,text,date) from public,anon,authenticated;grant execute on function public.dcm_office_register_save(uuid,integer,date,text,text,text,text,date) to authenticated;
 
-create function public.dcm_office_register_trash(p_id uuid,p_version integer,p_restore boolean) returns boolean language plpgsql security definer set search_path='' as $
+create function public.dcm_office_register_trash(p_id uuid,p_version integer,p_restore boolean) returns boolean language plpgsql security definer set search_path='' as $$
 declare n integer;
 begin
  if not dcm_private.office_access() then raise exception 'Office role required' using errcode='42501';end if;
@@ -53,12 +53,12 @@ begin
  where id=p_id and version=p_version and (deleted_at is not null)=p_restore;
  get diagnostics n=row_count;if n<>1 then raise exception 'Record changed; refresh first' using errcode='40001';end if;
  return true;
-end $;
+end $$;
 revoke all on function public.dcm_office_register_trash(uuid,integer,boolean) from public,anon,authenticated;grant execute on function public.dcm_office_register_trash(uuid,integer,boolean) to authenticated;
 alter table dcm_private.office_activity_audit drop constraint office_activity_audit_action_check;
 alter table dcm_private.office_activity_audit add constraint office_activity_audit_action_check check(action in ('create','update','delete','trash','restore'));
 create or replace function dcm_private.log_office_activity() returns trigger
-language plpgsql security definer set search_path='' as $
+language plpgsql security definer set search_path='' as $$
 declare a text;
 begin
  if tg_op='INSERT' then a:='create';
@@ -68,12 +68,12 @@ begin
  else a:='update';end if;
  insert into dcm_private.office_activity_audit(actor,action) values(auth.uid(),a);
  return null;
-end $;
+end $$;
 revoke all on function dcm_private.log_office_activity() from public,anon,authenticated;
 
 create or replace function public.dcm_activity_log()
 returns table(occurred_at timestamptz, area text, action text, actor text)
-language plpgsql stable security definer set search_path = '' as $
+language plpgsql stable security definer set search_path = '' as $$
 begin
  if auth.uid() is null or not dcm_private.super_admin_mfa() then
    raise exception 'Not authorised' using errcode='42501';
@@ -98,7 +98,7 @@ begin
  from recent e left join auth.users u on u.id=e.actor
  order by e.occurred_at desc,e.area,e.action;
 end;
-$;
+$$;
 revoke all on function public.dcm_activity_log() from public,anon,authenticated;
 grant execute on function public.dcm_activity_log() to authenticated;
 
