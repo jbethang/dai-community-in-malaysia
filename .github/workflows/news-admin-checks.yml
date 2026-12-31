@@ -72,6 +72,7 @@ jobs:
           psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f tests/rls.sql
           psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f tests/font-rls.sql
           psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f supabase/member-requests.sql
+          psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f supabase/production-audit-preparation.sql
           psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f tests/member-rls.sql
           psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f supabase/community-event-archive.sql
           psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f tests/office-auth-fixture.sql

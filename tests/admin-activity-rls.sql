@@ -26,6 +26,8 @@ do $$declare rid uuid;begin
  select (x->>'id')::uuid into rid from jsonb_array_elements(public.dcm_office_register_list(date_trunc('month',current_date)::date)->'rows') x where x->>'subject'='Sensitive synthetic subject';
  if not public.dcm_office_register_save(rid,1,current_date,'task','TEST','Sensitive synthetic subject','completed',null) then raise exception 'office update failed';end if;
  if (select count(*) from public.dcm_activity_log() where area='Office Register')<>2 then raise exception 'office actions missing';end if;
+ if not public.dcm_role_set('11111111-1111-4111-a111-111111111111@example.invalid',true,false) then raise exception 'role update failed';end if;
+ if not exists(select 1 from public.dcm_activity_log() where area='Admin Roles') then raise exception 'role history missing';end if;
  if not exists(select 1 from public.dcm_activity_log() where area='News') then raise exception 'news history missing';end if;
  if not exists(select 1 from public.dcm_activity_log() where area='Private Inbox') then raise exception 'review history missing';end if;
  if exists(select 1 from public.dcm_activity_log() a where row_to_json(a)::text like '%Sensitive synthetic subject%') then raise exception 'private record leak';end if;
