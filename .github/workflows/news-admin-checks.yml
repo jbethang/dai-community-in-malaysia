@@ -19,6 +19,8 @@ on:
       - 'supabase/community-event-archive.sql'
       - 'fonts/**'
       - 'archive/**'
+      - 'office-operations.js'
+      - 'supabase/admin-activity-log.sql'
       - 'tests/**'
       - '.github/workflows/news-admin-checks.yml'
   workflow_dispatch:
@@ -36,6 +38,7 @@ jobs:
           node --check app.js
           node --check site-menu.js
           node --check news-admin.js
+          node --check office-operations.js
           node --check member-api.js
           node --check member-request.js
           node --check member-admin.js
@@ -71,6 +74,10 @@ jobs:
           psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f supabase/member-requests.sql
           psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f tests/member-rls.sql
           psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f supabase/community-event-archive.sql
+          psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f tests/office-auth-fixture.sql
+          psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f supabase/office-operations.sql
+          psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f supabase/admin-activity-log.sql
+          psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f tests/admin-activity-rls.sql
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 8
