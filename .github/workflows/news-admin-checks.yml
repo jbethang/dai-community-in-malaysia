@@ -21,6 +21,9 @@ on:
       - 'archive/**'
       - 'office-operations.js'
       - 'supabase/admin-activity-log.sql'
+      - 'supabase/office-records-report.sql'
+      - 'monthly-report.js'
+      - 'office-operations.css'
       - 'tests/**'
       - '.github/workflows/news-admin-checks.yml'
   workflow_dispatch:
@@ -39,6 +42,7 @@ jobs:
           node --check site-menu.js
           node --check news-admin.js
           node --check office-operations.js
+          node --check monthly-report.js
           node --check member-api.js
           node --check member-request.js
           node --check member-admin.js
@@ -79,6 +83,8 @@ jobs:
           psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f supabase/office-operations.sql
           psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f supabase/admin-activity-log.sql
           psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f tests/admin-activity-rls.sql
+          psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f supabase/office-records-report.sql
+          psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d dcmtest -f tests/office-records-rls.sql
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 8

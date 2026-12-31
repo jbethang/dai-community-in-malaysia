@@ -1,1 +1,32 @@
 .office-register-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:1rem;margin-top:1rem}.office-register-layout form,.office-record,#roleForm{padding:1rem;border:1px solid #dce7df;border-radius:12px;background:#fff;min-width:0}.office-register-layout input,.office-register-layout select,#roleForm input:not([type=checkbox]),#mfaForm input,#mfaForm select{width:100%;min-width:0;max-width:100%}.office-record{margin-bottom:.65rem;overflow-wrap:anywhere}.office-record p{margin:.3rem 0;color:#48675a;font-size:.9rem}.office-record button{margin-top:.3rem}.office-table-wrap{min-width:0;max-height:60vh;overflow:auto}#roleList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:.75rem 0}#roleList h3{overflow-wrap:anywhere}#roleMfa{margin-top:1rem}#mfaSetup code{display:block;word-break:break-all;padding:.65rem;border-radius:6px;background:#ecf4ed;color:#075e49;font-size:1rem}#mfaForm{margin-top:.75rem}@media(max-width:780px){.office-register-layout,#roleList{grid-template-columns:minmax(0,1fr)}.office-table-wrap{max-height:none}}
+#officePanel .analytics-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));align-items:end;gap:.65rem;width:100%;min-width:0}
+#officePanel .analytics-controls label,#officePanel .analytics-controls select,#officePanel .analytics-controls input{min-width:0;width:100%;max-width:100%}
+#officePanel .analytics-controls button{width:100%;min-width:0;white-space:normal;margin:0}
+#officeForm[hidden]{display:none!important}.office-register-layout{align-items:start}.office-record-title{display:flex;align-items:flex-start;justify-content:space-between;gap:.6rem;flex-wrap:wrap}.office-priority,.office-due{display:inline-flex;align-items:center;padding:.22rem .5rem;border-radius:999px;background:#e5eee8;color:#264d39;font-weight:700;font-size:.75rem;line-height:1.35}.priority-urgent,.overdue{background:#fce8e4;color:#8a2a21}.priority-high,.due_soon{background:#fff1ce;color:#765317}.priority-low{background:#e9eef0;color:#45616a}.office-record-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}.office-trash-button{color:#853a2d;border-color:#e3c0b9}.office-table-wrap{max-height:unset}
+#officePrintRoot{display:none}
+@media(max-width:1050px){.office-register-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){#officePanel .analytics-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.office-record-actions button{flex:1}}
+@page dcm-office-landscape{size:A4 landscape;margin:10mm}
+@media print{
+ body.office-register-printing>*:not(#officePrintRoot){display:none!important}
+ body.office-register-printing{background:#fff!important;margin:0!important;padding:0!important;color:#17392f}
+ body.office-register-printing #officePrintRoot{display:block!important;page:dcm-office-landscape;width:100%!important;font-size:9pt;font-family:"DCM Pyidaungsu","Noto Sans Myanmar",Arial,sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .office-print-table{width:100%;border-collapse:collapse;table-layout:fixed}
+ .office-print-table thead{display:table-header-group;break-inside:avoid}
+ .office-print-table th,.office-print-table td{border:1px solid #bfcfc5;padding:4pt;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+ .office-print-table thead>tr:first-child>th{border:0;padding:0}
+ .office-print-table thead>tr:last-child>th{background:#075e49;color:#fff;font-weight:700;font-size:9pt}
+ .office-print-table tbody tr:nth-child(even){background:#eff6f0}
+ .office-print-table tbody tr{break-inside:avoid}
+ .office-print-brand{display:flex;align-items:center;gap:14pt;padding:0 0 8pt;border-bottom:2pt solid #c7a65c}
+ .office-print-brand img{width:20mm;height:20mm;object-fit:contain;flex-shrink:0}
+ .office-print-brand h1{font-size:15pt;line-height:1.25;color:#064d40;margin:0}
+ .office-print-brand h2{font-size:11pt;line-height:1.3;color:#064d40;margin:3pt 0}
+ .office-print-brand p{font-size:8pt;font-weight:400;margin:2pt 0}
+ .office-print-summary{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4pt;margin:7pt 0}
+ .office-print-summary span{display:flex;flex-direction:column;padding:4pt;background:#f2f6ef;border:1px solid #dae5d9;border-radius:3pt}
+ .office-print-summary strong{font-size:11pt;color:#075e49}
+ .office-print-summary small{font-weight:400;font-size:7pt}
+ .office-print-col-9{width:9%}.office-print-col-10{width:10%}.office-print-col-11{width:11%}.office-print-col-15{width:15%}.office-print-col-24{width:24%}
+ #officePrintRoot>p{font-size:8pt;margin:6pt 0}
+}
