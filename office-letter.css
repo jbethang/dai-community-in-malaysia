@@ -37,7 +37,7 @@
 .letter-placeholder{color:#999}
 .letter-signoff{margin-top:15px;align-self:flex-start;font-size:.78rem;break-inside:avoid}
 .letter-signoff p{margin:0}
-.letter-document-footer{margin-top:auto;padding:7px 0 0;border-top:1px solid #333;text-align:center;font-family:Arial,sans-serif;font-size:.64rem;font-weight:650;color:#25465c;overflow-wrap:anywhere;break-inside:avoid}
+.letter-document-footer{margin-top:auto}
 #letterPrintRoot{display:none}
 @media(max-width:1180px){.letter-layout{grid-template-columns:minmax(0,1fr)}.letter-paper{max-width:690px;padding:clamp(14px,4%,30px)}.letterhead-name strong,.letterhead-name b{font-size:clamp(.75rem,2vw,1.05rem)}.letterhead-name em{font-size:clamp(.63rem,1.4vw,.81rem)}.letter-document-body{font-size:.92rem}}
 @media(max-width:450px){.letter-field-grid{grid-template-columns:1fr}.letter-preview-pane{padding:6px}.letter-paper{padding:10px}.letterhead-name strong,.letterhead-name b{font-size:.64rem}.letterhead-name em{font-size:.55rem}.letter-document-body{font-size:.78rem}.letter-document-title{font-size:.9rem}}
@@ -98,3 +98,16 @@
 .letter-paper{max-width:210mm}.letter-layout input,.letter-layout select,.letter-layout textarea{min-width:0;max-width:100%;width:100%}
 .letter-layout input[type=checkbox]{width:auto}
 @media print{#letterPrintRoot .letter-watermark{transform:none;overflow:hidden}#letterPrintRoot .letter-paper{max-width:none}}
+
+/* Authored office-document footer, shared by letters, office records and monthly reports.
+   Normal flow avoids overlap on multipage printouts. Browser-generated margins are controlled in Print settings. */
+.dcm-document-footer{display:grid;gap:4px;border-top:1px solid #a6c3b3;padding:8px 0 0;text-align:center;color:#145543;font-family:Arial,sans-serif;font-size:.66rem;line-height:1.45;font-weight:400;overflow-wrap:anywhere;break-inside:avoid;page-break-inside:avoid}
+.dcm-document-footer strong{font-size:1.04em;font-weight:700}
+.dcm-footer-contact{display:flex;flex-wrap:wrap;justify-content:center;column-gap:1em;row-gap:2px}
+.dcm-footer-contact span{max-width:100%}
+.dcm-print-tip{font-size:.8rem;color:#536960;margin:.5rem 0;line-height:1.65;overflow-wrap:anywhere}
+@media print{
+ .dcm-document-footer{border-top:1pt solid #a6c3b3;padding-top:2mm;margin-top:4mm;color:#145543;font-size:8pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #letterPrintRoot .dcm-document-footer{margin-top:auto;font-size:8.5pt;padding-top:2mm}
+ .dcm-footer-contact{column-gap:4mm}
+}

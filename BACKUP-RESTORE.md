@@ -23,9 +23,17 @@ shasum -a 256 roles.sql schema.sql data.sql > SHA256SUMS
 
 4. Back up Storage objects separately. The database dump includes metadata, not the image files in the public news bucket. Download each bucket's objects preserving object paths and content types via the owner's Storage dashboard or the [Storage CLI documentation](https://supabase.com/docs/guides/storage/management/download-objects). Review every bucket; save its files in the encrypted backup directory and record counts/hashes privately. The private membership intake may store photos and personal application data in database rows; treat ALL dumps as highly sensitive.
 5. Keep custom migrations, Storage/Auth policies, configuration and deployed source revision. Record the time, database version, dump checksums and object inventory privately. Document any additional Auth settings, extensions and separately managed secrets needed for recovery; do not export or expose private keys in this guide or the public repository.
-6. Make a second encrypted copy in a separate owner-controlled location. Verify checksums and keep only necessary backups under an approved retention policy. Remove expired backups securely. Schedule a weekly backup and one before important database migrations. A download alone does not prove recoverability.
+6. Make a second encrypted copy in a separate owner-controlled location. Verify checksums and keep only necessary backups under an approved retention policy. Remove expired backups securely. Schedule a weekly backup and one before important database migrations. No backup runs automatically because these instructions are shown. A download alone does not prove recoverability.
 
 ## Recovery test — never directly into production
+
+### Before restoring anything
+
+- On the trusted recovery computer, open the backup directory and verify the SQL dump checksums with `shasum -a 256 -c SHA256SUMS`. Confirm the entire Storage inventory and its checksums independently. Stop if any checksum, file, date, or inventory is missing or inconsistent.
+- Create a separate recovery Supabase project using the provider instructions and set up its required database extensions. Keep the project private, do not connect production Auth/email or the live website, and do not enable public Storage access before permissions have been reviewed. A second project must fit the owner's available plan/project quota.
+- Compare the target project's reference and connection string carefully with the live reference. Do not use the production reference or database connection string for a restore. Only use a confirmed isolated recovery target. Use the official CLI restore walkthrough below for all prerequisites, including Storage/Auth policies, migration history and provider-specific settings. Keep any secrets local and never paste them into ChatGPT, GitHub or a public page.
+
+### Recovery verification
 
 - Choose an isolated recovery project (not the original live project). Do not connect the public website or existing integrations to it; keep authentication, outbound email, and public Storage exposure disabled until reviewed. Compare the target project reference in the dashboard with the source and stop if they match.
 - Verify checksums before use. Follow the [official restore steps](https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore), including custom Auth and Storage policies, separately stored objects, migration history and any needed secrets. The provider's guide explains restoring roles, schema and data into a new database with `psql` and a single transaction. Never paste a production connection string into a restore command.
