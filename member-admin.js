@@ -66,7 +66,7 @@ async function openRequest(id){
  }catch{if(g===generation)err()}
 }
 form.addEventListener('submit',async e=>{
- e.preventDefault();const button=form.querySelector('button');if(button.disabled)return;button.disabled=true;try{
+ e.preventDefault();const button=form.querySelector('button[type=submit]');if(button.disabled)return;button.disabled=true;try{
  const session=await auth.login(form.elements.email.value.trim(),form.elements.password.value);form.reset();
  if(!session?.access_token||await api.canReview(session.access_token)!==true)throw Error();
  token=session.access_token;startIdle(session.expires_in);signin.hidden=true;inbox.hidden=false;signout.hidden=false;feedback.textContent='Signed in to private requests.';await refresh();
