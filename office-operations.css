@@ -34,3 +34,9 @@
 /* Bilingual labels wrap without horizontal overflow. */
 #officePanel label,#officePanel button,#officePanel .inbox-stat small{line-height:1.65;overflow-wrap:anywhere} #officePanel select{line-height:1.6} #officePanel .analytics-controls select{min-height:2.8rem} #officePanel .office-priority,#officePanel .office-due{line-height:1.55;max-width:100%} #officePanel .inbox-stat small{white-space:normal}
 @media print{.office-print-table th,.office-print-table td{line-height:1.5}.office-print-summary small{line-height:1.5}}
+
+/* Reference number generated exclusively on save, avoiding editor collisions. */
+.office-reference-group{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px;align-items:end}
+.office-reference-group label{min-width:0}
+#officeAutoReference.office-auto-reference{min-height:44px;white-space:nowrap;padding:8px 10px;border-color:#b7cfbe;background:#e9f3ec;color:#145543;font-size:.77rem;box-shadow:none}
+.office-reference-hint{grid-column:1/-1;margin:0;color:#577167;font-size:.75rem;line-height:1.65;overflow-wrap:anywhere}
